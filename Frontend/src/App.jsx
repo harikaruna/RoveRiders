@@ -1,9 +1,32 @@
-import React from 'react'
+import React, { Children, useContext } from "react";
+import { Routes, Route, Navigate } from "react-router";
+import LoginPage from "./pages/userPages/UserLoginPage";
+import RegisterPage from "./pages/userPages/UserRegisterPage";
+import HomePage from "./pages/userPages/UserHomePage";
+import NotFound from "./pages/userPages/NotFound";
+import { AuthContext } from "../context/Authcontext";
 
 const App = () => {
+  const { currentUser } = useContext(AuthContext);
+  const ProtectedRoutes = ({ children }) => {
+    if (!currentUser) return <Navigate to="/user/login" />;
+    return children;
+  };
   return (
-    <div className='text-3xl m-4'>RoveRiders</div>
-  )
-}
+    <Routes>
+      <Route
+        path="/user/home"
+        element={
+          <ProtectedRoutes>
+            <HomePage />
+          </ProtectedRoutes>
+        }
+      />
+      <Route path="/user/login" element={<LoginPage />} />
+      <Route path="/user/register" element={<RegisterPage />} />
+      <Route path="/*" element={<NotFound />} />
+    </Routes>
+  );
+};
 
-export default App
+export default App;

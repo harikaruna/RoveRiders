@@ -12,15 +12,15 @@ export const loginUser = (req, res) => {
       data[0].user_password,
     );
     if (!matchPass) return res.status(401).json("Wrong password!");
-    const token = jwt.sign({ id: insertId }, "Secretkey");
+    const token = jwt.sign({ id: data[0].user_id }, "Secretkey");
     res
       .cookie("accessToken", token, {
         httpOnly: true,
       })
       .status(200)
       .json({
-        user_name: data[0].user_name,
-        user_id: insertId,
+        user_id: data[0].user_id,
+        user_name: data[0].user_name
       });
   });
 };
