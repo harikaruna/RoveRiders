@@ -20,7 +20,10 @@ export const loginUser = (req, res) => {
       .status(200)
       .json({
         user_id: data[0].user_id,
-        user_name: data[0].user_name
+        user_name: data[0].user_name,
+        user_verified: data[0].user_verified
       });
   });
 };
+
+

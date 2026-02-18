@@ -5,6 +5,7 @@ import RegisterPage from "./pages/userPages/UserRegisterPage";
 import HomePage from "./pages/userPages/UserHomePage";
 import NotFound from "./pages/userPages/NotFound";
 import { AuthContext } from "../context/Authcontext";
+import LandingPage from "./pages/LandingPage";
 
 const App = () => {
   const { currentUser } = useContext(AuthContext);
@@ -14,6 +15,7 @@ const App = () => {
   };
   return (
     <Routes>
+      <Route path="/" element={<LandingPage/>}/>
       <Route
         path="/user/home"
         element={

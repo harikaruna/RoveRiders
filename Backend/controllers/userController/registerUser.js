@@ -23,6 +23,7 @@ export const registerUser = (req, res) => {
         .json({
           user_name: req.body.user_name,
           user_id: data.insertId,
+          user_verified: 0
         });
     });
   });
