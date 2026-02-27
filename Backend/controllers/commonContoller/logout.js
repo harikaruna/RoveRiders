@@ -1,6 +1,6 @@
 import cookieParser from "cookie-parser"
 
-export const logoutUser = (req,res) =>{
+export const logout = (req,res) =>{
     res.clearCookie("accessToken",{
         secure : true,
         sameSite : "none"

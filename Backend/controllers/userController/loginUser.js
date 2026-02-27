@@ -15,7 +15,10 @@ export const loginUser = (req, res) => {
     const token = jwt.sign({ id: data[0].user_id }, "Secretkey");
     res
       .cookie("accessToken", token, {
+        maxAge: 30*24*60*60*1000,
+        sameSite: "strict",
         httpOnly: true,
+        secure: false
       })
       .status(200)
       .json({

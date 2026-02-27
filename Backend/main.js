@@ -1,8 +1,11 @@
 import express from "express";
 import "dotenv/config"
 import userRoute from "./routes/userRoute.js"
+import adminRoute from "./routes/adminRoute.js"
 import cookieParser from "cookie-parser";
 import cors from "cors"
+
+
 
 const app = express();
 
@@ -14,6 +17,7 @@ app.use(cors({
 }));
 
 app.use("/user",userRoute)
+app.use("/admin",adminRoute)
 
 app.listen(process.env.PORT || 3000,()=>{
     console.log("Server is live")

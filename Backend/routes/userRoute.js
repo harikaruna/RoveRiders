@@ -1,21 +1,24 @@
 import express from "express";
 import { registerUser } from "../controllers/userController/registerUser.js";
 import { loginUser } from "../controllers/userController/loginUser.js";
-import { verifyToken } from "../verifyToken.js";
-import { logoutUser } from "../controllers/userController/logoutUser.js";
+import { verifyToken } from "../controllers/commonContoller/verifyToken.js";
+import {logout} from "../controllers/commonContoller/logout.js";
 import { verifyUser } from "../controllers/userController/verifyUser.js";
-import { cityDropdown, hubDropdown } from "../controllers/userController/findDropdown.js";
+import { cityDropdown, hubDropdown } from "../controllers/commonContoller/findDropdown.js";
 import { findBikes } from "../controllers/userController/findBikes.js";
+import { bookBike } from "../controllers/userController/bookBike.js";
 
 const router = express.Router();
 
 router.post("/register",registerUser);
 router.post("/login",loginUser);
-router.post("/logout",logoutUser);
+router.post("/logout",logout);
+
 router.post("/verify",verifyToken,verifyUser);
-router.post("/cityDropdown",cityDropdown);
-router.post("/hubDropdown",hubDropdown);
-router.post("/findBikes",findBikes);
+router.post("/cityDropdown",verifyToken,cityDropdown);
+router.post("/hubDropdown",verifyToken,hubDropdown);
+router.post("/findBikes",verifyToken,findBikes);
+router.post("/bookBike",verifyToken,bookBike)
 
 export default router;
 

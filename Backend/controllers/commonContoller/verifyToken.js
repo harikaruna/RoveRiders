@@ -6,7 +6,7 @@ export const verifyToken = (req,res,next) =>{
     }
     try{
         const decoded = jwt.verify(token,"Secretkey")
-        req.user_id = decoded.id;
+        req.id = decoded.id;
         next();
     }catch(err){
         return res.status(403).json("Invalid Token")

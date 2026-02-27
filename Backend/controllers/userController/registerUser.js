@@ -17,7 +17,10 @@ export const registerUser = (req, res) => {
       const token = jwt.sign({ id: data.insertId }, "Secretkey");
       res
         .cookie("accessToken", token, {
-          httpOnly: true,
+        maxAge: 30*24*60*60*1000,
+        sameSite: "strict",
+        httpOnly: true,
+        secure: false
         })
         .status(200)
         .json({
@@ -28,3 +31,5 @@ export const registerUser = (req, res) => {
     });
   });
 };
+
+

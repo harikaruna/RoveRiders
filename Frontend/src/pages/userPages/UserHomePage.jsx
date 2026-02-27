@@ -16,6 +16,24 @@ const UserHomePage = () => {
 
   const [availableBikes, setAvailableBikes] = useState([]);
 
+  const [durationString, setDurationString] = useState("");
+
+  const generateTimeOptions = () => {
+    const times = [];
+    for (let hour = 8; hour <= 22; hour++) {
+      for (let min of [0, 30]) {
+        const h12 = hour % 12 || 12;
+        const ampm = hour < 12 ? "AM" : "PM";
+        const minStr = min === 0 ? "00" : "30";
+        const label = `${h12}:${minStr} ${ampm}`;
+        const value = `${String(hour).padStart(2, "0")}:${minStr}:00`;
+        times.push({ label, value });
+      }
+    }
+    return times;
+  };
+  const timeOptions = generateTimeOptions();
+
   useEffect(() => {
     const fecthHubs = async () => {
       try {
@@ -56,17 +74,47 @@ const UserHomePage = () => {
     setSelectedCityId(e.target.value);
   };
 
-  const [searchDateTime, setSearchDateTime] = useState({
-    from_datetime: "",
-    to_datetime: "",
+   const [searchDateTime, setSearchDateTime] = useState({
+    from_date: "",
+    from_time: "",
+    to_date: "",
+    to_time: "",
   });
+
+  const startDateTime = new Date(
+    searchDateTime.from_date + "T" + searchDateTime.from_time,
+  );
+  const endDateTime = new Date(
+    searchDateTime.to_date + "T" + searchDateTime.to_time,
+  );
+  const calculateSearchDuration = (start, end) => {
+    const totalHours = Math.floor((end - start) / 3600000);
+    const totalMins = Math.floor((end - start) / 60000);
+    const mins = totalMins % 60;
+    const hours = totalHours % 24;
+    const days = Math.floor(totalHours / 24);
+    return { days, hours, mins };
+  };
+
+  const displayDuration = (days, hours, mins) => {
+    let displayString = " ";
+    if (days != 0) {
+      displayString = displayString + days + "Days ";
+    }
+    if (hours != 0) {
+      displayString = displayString + hours + "Hours ";
+    }
+    if (mins != 0) {
+      displayString = displayString + mins + "Mins ";
+    }
+    return displayString;
+  };
 
   const handleDateTimeChange = (e) => {
     const { name, value } = e.target;
-    const formattedDateTime = value.replace("T", " ") + ":00";
     setSearchDateTime((prevState) => ({
       ...prevState,
-      [name]: formattedDateTime,
+      [name]: value,
     }));
   };
 
@@ -91,30 +139,43 @@ const UserHomePage = () => {
     }
   };
 
-  const handleFindBikes = async (e) => {
-    e.preventDefault();
+
+  const fetchAvailableBikes = async()=>{
+    setAvailableBikes([]);
     const inputs = {
       hub_id: selectedHubId,
-      start_datetime: searchDateTime.from_datetime,
-      end_datetime: searchDateTime.to_datetime,
     };
     try {
       const res = await axios.post(
         "http://localhost:3000/user/findBikes/",
         {
-          start_datetime: "2026-02-1 09:00:00",
-          end_datetime: "2026-02-25 09:01:00",
-          hub_id: 1,
+          start_datetime: searchDateTime.from_date+" "+searchDateTime.from_time,
+          end_datetime: searchDateTime.to_date+" "+searchDateTime.to_time,
+          hub_id: selectedHubId,
         },
         {
           withCredentials: true,
         },
       );
+      const duration = calculateSearchDuration(startDateTime, endDateTime);
+      setDurationString(
+        displayDuration(duration.days, duration.hours, duration.mins),
+      );
       setAvailableBikes(res.data);
     } catch (err) {
-      console.log(err);
+      console.log(err.response);
     }
+  }
+
+  const handleFindBikes = async (e) => {
+    e.preventDefault();
+    await fetchAvailableBikes();
   };
+
+  const handleOnBook = async() =>{
+    await fetchAvailableBikes();
+  }
+
 
   return (
     <>
@@ -139,7 +200,7 @@ const UserHomePage = () => {
       </div>
       <hr />
       <div></div>
-      <div className="flex gap-8 mt-5 ml-4 flex flex-wrap">
+      <div className="flex gap-8 mt-5 ml-4  flex-wrap">
         <select value={selectedCityId} onChange={selectCityChange}>
           <option value="">Select City</option>
           {cities.map((city) => (
@@ -161,25 +222,55 @@ const UserHomePage = () => {
             </option>
           ))}
         </select>
-        <div className=" border-2 w-fit px-4 py-2 border-black rounded-2xl">
-          <h2>From</h2>
+
+        <div className=" border-2 w-fit px-4 py-2 border-black rounded-2xl gap-4 flex">
+          <h2 className="font-bold flex flex-col justify-center">From</h2>
           <input
-            type="datetime-local"
-            name="from_datetime"
-            value={searchDateTime.from_datetime}
-            className="border-2px border-black rounded-2xl"
+            type="date"
+            name="from_date"
+            value={searchDateTime.from_date}
+            className="border-2 px-4 py-2 rounded-2xl"
             onChange={handleDateTimeChange}
           />
+          <select
+            name="from_time"
+            id=""
+            className="border-2 px-4 py-2 rounded-2xl"
+            value={searchDateTime.from_time}
+            onChange={handleDateTimeChange}
+          >
+            <option value="">Select Time</option>
+            {timeOptions.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
         </div>
-        <div className="  border-2 w-fit px-4 py-2 border-black rounded-2xl">
-          <h2>To</h2>
+
+        <div className=" border-2 w-fit px-4 py-2 border-black rounded-2xl gap-4 flex">
+          <h2 className="font-bold flex flex-col justify-center">To</h2>
           <input
-            type="datetime-local"
-            name="to_datetime"
-            value={searchDateTime.to_datetime}
-            className="border-2px border-black rounded-2xl"
+            type="date"
+            name="to_date"
+            value={searchDateTime.to_date}
+            className="border-2 px-4 py-2 rounded-2xl"
             onChange={handleDateTimeChange}
           />
+          <select
+            name="to_time"
+            id=""
+            className="border-2 px-4 py-2 rounded-2xl"
+            value={searchDateTime.to_time}
+            onChange={handleDateTimeChange}
+          >
+            <option value="">Select Time</option>
+            {timeOptions.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
         </div>
         <button
           className="border-2 border-black rounded-2xl px-4 py-2 hover:bg-black hover:text-white"
@@ -190,20 +281,27 @@ const UserHomePage = () => {
       </div>
       <hr className="mt-4" />
 
-<div className='gap-4 h-min-screen flex flex-wrap justify-center p-4'>
+      <div className="gap-4 h-min-screen flex flex-wrap justify-center p-4">
         {availableBikes.length > 0 ? (
-        availableBikes.map((bike) => (
-          <BikeCard
-            key={bike.bike_id}
-            brand={bike.brand}
-            model={bike.model}
-           fromToDateTime={searchDateTime}
-          />
-        ))
-      ) : (
-        <p>No Bikes found</p>
-      )}
-</div>
+          availableBikes.map((bike) => (
+            <BikeCard
+              key={bike.bike_id}
+              bike_id={bike.bike_id}
+              brand={bike.brand}
+              model={bike.model}
+              image_url={bike.image_url}
+              from_date={searchDateTime.from_date}
+              from_time={searchDateTime.from_time}
+              to_date={searchDateTime.to_date}
+              to_time={searchDateTime.to_time}
+              duration={durationString}
+              onBooked ={handleOnBook}
+            />
+          ))
+        ) : (
+          <p>No Bikes found</p>
+        )}
+      </div>
     </>
   );
 };
