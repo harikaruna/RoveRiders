@@ -1,14 +1,17 @@
 import React from "react";
 import axios from "axios";
 
-const AdminBookedBikeCard = ({bike_id,image_url,current_status,brand,model,user_name,booking_id,}) => {
-  const handleMakePicked = async () => {
+const AdminPickedBikeCard = ({bike_id,image_url,current_status,brand,model,user_name,booking_id,onDrop}) => {
+  const handleMakeDropped = async () => {
     try {
       const res = axios.post(
-        "http://localhost:3000/admin/makeBikeDropped/",
+         `${API}/admin/makeBikeDropped/`,
         { booking_id: booking_id },
         { withCredentials: true },
       );
+      if(typeof onDrop == "function"){
+        onDrop();
+      }
       alert("Pick Up confirmed!")
     } catch (err) {
       console.log(err);
@@ -17,7 +20,7 @@ const AdminBookedBikeCard = ({bike_id,image_url,current_status,brand,model,user_
 
   return (
     <div className="gap-5 h-min-screen m-4">
-      <div className="flex justify-center flex-wrap items-center flex-col border-2 w-fit p-4">
+      <div className="flex justify-center  items-center flex-col border-2 w-fit p-4">
         <img src={image_url} alt="" className="h-50" />
         <p>
           <b>Current status: </b>
@@ -31,7 +34,7 @@ const AdminBookedBikeCard = ({bike_id,image_url,current_status,brand,model,user_
         <p>{bike_id}</p>
         <button
           className="border-2 rounded-2xl px-4 py-2 hover:text-white hover:bg-black"
-          onClick={handleMakePicked}
+          onClick={handleMakeDropped}
         >
           Dropped
         </button>
@@ -40,4 +43,4 @@ const AdminBookedBikeCard = ({bike_id,image_url,current_status,brand,model,user_
   );
 };
 
-export default AdminBookedBikeCard;
+export default AdminPickedBikeCard;

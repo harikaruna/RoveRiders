@@ -2,6 +2,8 @@ import { useState, useEffect, createContext, Children } from "react";
 import axios from "axios";
 // import { isVerified } from "../../Backend/controllers/userController/verifyUser";
 
+const API = import.meta.env.VITE_API_URL
+
 export const AuthContext = createContext();
 export const AuthContextProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(
@@ -9,7 +11,7 @@ export const AuthContextProvider = ({ children }) => {
   );
 
   const login = async (inputs) => {
-    const res = await axios.post("http://localhost:3000/user/login/", inputs, {
+    const res = await axios.post(`${API}/user/login/`, inputs, {
       withCredentials: true,
     });
     setCurrentUser({
@@ -21,7 +23,7 @@ export const AuthContextProvider = ({ children }) => {
 
   const register = async (inputs) => {
     const res = await axios.post(
-      "http://localhost:3000/user/register/",
+      `${API}/user/register/`,
       inputs,
       {
         withCredentials: true,
@@ -36,7 +38,7 @@ export const AuthContextProvider = ({ children }) => {
 
   const makeVerified = async () => {
     const res = await axios.post(
-      "http://localhost:3000/user/verify/",
+      `${API}/user/verify/`,
       {},
       {
         withCredentials: true,
@@ -49,7 +51,7 @@ export const AuthContextProvider = ({ children }) => {
 
 const logout = async () => {
   const res = await axios.post(
-    "http://localhost:3000/user/logout/",
+    `${API}/user/logout/`,
     {},
     {
       withCredentials: true,

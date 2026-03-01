@@ -3,15 +3,17 @@ import { Routes, Route, Navigate } from "react-router";
 import LoginPage from "./pages/userPages/UserLoginPage";
 import RegisterPage from "./pages/userPages/UserRegisterPage";
 import HomePage from "./pages/userPages/UserHomePage";
-import NotFound from "./pages/userPages/NotFound";
+import NotFound from "./pages/NotFound";
 import { AuthContext } from "../context/Authcontext";
 import LandingPage from "./pages/LandingPage";
-import AdminHomePage from "./pages/adminPages/adminHomePage";
+import AdminHomePage from "./pages/adminPages/AdminHomePage";
 import AdminLoginPage from "./pages/adminPages/AdminLoginPage";
 import AdminBookedBikes from "./pages/adminPages/AdminBookedPage";
 import AdminAllBikes from "./pages/adminPages/AdminAllBikes";
 import AdminPickedPage from "./pages/adminPages/AdminPickedPage";
 import AdminBookedPage from "./pages/adminPages/AdminBookedPage";
+import TailwindLearn from "./pages/TailwindLearn";
+import AvailableBikes from "./pages/userPages/AvailableBikes";
 const App = () => {
   const { currentUser } = useContext(AuthContext);
   const UserProtectedRoutes = ({ children }) => {
@@ -37,6 +39,15 @@ const App = () => {
           </UserProtectedRoutes>
         }
       />
+            <Route
+        path="/user/availableBikes"
+        element={
+          <UserProtectedRoutes>
+            <AvailableBikes/>
+          </UserProtectedRoutes>
+        }
+      />
+      
       <Route path="/user/login" element={<LoginPage />} />
       <Route path="/user/register" element={<RegisterPage />} />
 
@@ -75,6 +86,8 @@ const App = () => {
 
       <Route path="/admin/login" element={<AdminLoginPage />} />
 
+
+        <Route path="/tailwind" element={<TailwindLearn/>}/>
       <Route path="/*" element={<NotFound />} />
     </Routes>
   );

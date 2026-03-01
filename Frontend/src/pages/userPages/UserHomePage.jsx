@@ -1,8 +1,11 @@
 import React, { use, useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../../context/Authcontext";
-import { useFetcher, useNavigate } from "react-router";
+import {  useNavigate } from "react-router";
 import axios from "axios";
-import BikeCard from "../components/BikeCard";
+import Navbar from "../components/Navbar";
+import bgImage from "../../assets/image.png"
+
+const API = import.meta.env.VITE_API_URL;
 
 const UserHomePage = () => {
   const { currentUser, logout, makeVerified } = useContext(AuthContext);
@@ -14,9 +17,7 @@ const UserHomePage = () => {
   const [hubs, setHubs] = useState([]);
   const [selectedHubId, setSelectedHubId] = useState("");
 
-  const [availableBikes, setAvailableBikes] = useState([]);
 
-  const [durationString, setDurationString] = useState("");
 
   const generateTimeOptions = () => {
     const times = [];
@@ -38,7 +39,7 @@ const UserHomePage = () => {
     const fecthHubs = async () => {
       try {
         const res = await axios.post(
-          "http://localhost:3000/user/hubDropdown/",
+          `${API}/user/hubDropDown`,
           { city_id: selectedCityId },
           {
             withCredentials: true,
@@ -56,7 +57,7 @@ const UserHomePage = () => {
     const fetchCityData = async () => {
       try {
         const res = await axios.post(
-          "http://localhost:3000/user/cityDropdown/",
+          `${API}/user/cityDropdown/`,
           {},
           {
             withCredentials: true,
@@ -74,7 +75,7 @@ const UserHomePage = () => {
     setSelectedCityId(e.target.value);
   };
 
-   const [searchDateTime, setSearchDateTime] = useState({
+  const [searchDateTime, setSearchDateTime] = useState({
     from_date: "",
     from_time: "",
     to_date: "",
@@ -95,6 +96,8 @@ const UserHomePage = () => {
     const days = Math.floor(totalHours / 24);
     return { days, hours, mins };
   };
+
+  const duration = calculateSearchDuration(startDateTime, endDateTime);
 
   const displayDuration = (days, hours, mins) => {
     let displayString = " ";
@@ -118,190 +121,132 @@ const UserHomePage = () => {
     }));
   };
 
-  const handleLogout = async (e) => {
-    try {
-      await logout();
-      navigate("/user/login/");
-    } catch (err) {
-      console.log(err);
-    }
-  };
-
-  const handleVerify = async (e) => {
-    e.preventDefault();
-    try {
-      await makeVerified();
-      const updatedUser = { ...currentUser, is_verified: 1 };
-      localStorage.setItem("user", JSON.stringify(updatedUser));
-      alert("User Verified Successfully!");
-    } catch (err) {
-      console.log(err);
-    }
-  };
 
 
-  const fetchAvailableBikes = async()=>{
-    setAvailableBikes([]);
+
+
+  const sendData = async () => {
     const inputs = {
+      start_datetime: searchDateTime.from_date + " " + searchDateTime.from_time,
+      end_datetime: searchDateTime.to_date + " " + searchDateTime.to_time,
       hub_id: selectedHubId,
     };
-    try {
-      const res = await axios.post(
-        "http://localhost:3000/user/findBikes/",
-        {
-          start_datetime: searchDateTime.from_date+" "+searchDateTime.from_time,
-          end_datetime: searchDateTime.to_date+" "+searchDateTime.to_time,
-          hub_id: selectedHubId,
-        },
-        {
-          withCredentials: true,
-        },
-      );
-      const duration = calculateSearchDuration(startDateTime, endDateTime);
-      setDurationString(
-        displayDuration(duration.days, duration.hours, duration.mins),
-      );
-      setAvailableBikes(res.data);
-    } catch (err) {
-      console.log(err.response);
-    }
-  }
+      const durationString = 
+        displayDuration(duration.days, duration.hours, duration.mins)
+      return{ inputs , durationString ,searchDateTime ,duration ,timeOptions}
+  };
 
   const handleFindBikes = async (e) => {
     e.preventDefault();
-    await fetchAvailableBikes();
+    try{
+      const payload = await sendData();
+      navigate("/user/availableBikes",{state:payload});
+    }catch(err){
+      console.log(err)
+    }
   };
 
-  const handleOnBook = async() =>{
-    await fetchAvailableBikes();
-  }
-
+ 
 
   return (
     <>
-      <div className="flex m-4">
-        <div className="text-2xl ">Hii,{currentUser?.user_name}</div>
-        <div className="ml-auto">
-          {!currentUser.is_verified && (
-            <button
-              className="border-2 border-black rounded-2xl px-4 py-2 mr-4"
-              onClick={handleVerify}
+      <Navbar/>
+      <div className="flex justify-center sm:h-screen  sm:items-center bg-[image:var(--bg-image)] bg-cover pt-20 " style={{'--bg-image':`url(${bgImage})`}}>
+        <div className="flex flex-col gap-4 rounded-lg shadow-2xl bg-white p-6 m-4 w-full max-w-4xl sm:py-20 py-10 mb-20 justify-center item ">
+          <div className="flex gap-5 w-full ">
+            <select
+              value={selectedCityId}
+              onChange={selectCityChange}
+              className="border-2 min-w-0 flex-1"
             >
-              Verify
-            </button>
-          )}
+              <option value="">Select City</option>
+              {cities.map((city) => (
+                <option key={city.city_id} value={city.city_id}>
+                  {city.city_name}
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="border-2 min-w-0 flex-1"
+              value={selectedHubId}
+              onChange={(e) => {
+                setSelectedHubId(e.target.value);
+              }}
+            >
+              <option value="">Select HUB</option>
+              {hubs.map((hub) => (
+                <option key={hub.hub_id} value={hub.hub_id}>
+                  {hub.hub_name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex gap-3 w-full">
+            <input
+              type="date"
+              name="from_date"
+              value={searchDateTime.from_date}
+              className="border-2 flex-1 min-w-0 p-2"
+              onChange={handleDateTimeChange}
+              placeholder="From Date "
+            />
+
+            <select
+              name="from_time"
+              id=""
+              className="border-2 flex-1 min-w-0 p-2"
+              value={searchDateTime.from_time}
+              onChange={handleDateTimeChange}
+            >
+              <option value="">Select Time</option>
+              {timeOptions.map((t) => (
+                <option key={t.value} value={t.value}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex gap-3 w-full">
+            <input
+              type="date"
+              name="to_date"
+              value={searchDateTime.to_date}
+              className="border-2 flex-1 min-w-0 p-2"
+              onChange={handleDateTimeChange}
+            />
+
+            <select
+              name="to_time"
+              id=""
+              className="border-2 flex-1 min-w-0 p-2"
+              value={searchDateTime.to_time}
+              onChange={handleDateTimeChange}
+            >
+              <option value="">Select Time</option>
+              {timeOptions.map((t) => (
+                <option key={t.value} value={t.value}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </div>
           <button
-            className="border-2 border-black rounded-2xl px-4 py-2"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
-        </div>
-      </div>
-      <hr />
-      <div></div>
-      <div className="flex gap-8 mt-5 ml-4  flex-wrap">
-        <select value={selectedCityId} onChange={selectCityChange}>
-          <option value="">Select City</option>
-          {cities.map((city) => (
-            <option key={city.city_id} value={city.city_id}>
-              {city.city_name}
-            </option>
-          ))}
-        </select>
-        <select
-          value={selectedHubId}
-          onChange={(e) => {
-            setSelectedHubId(e.target.value);
-          }}
-        >
-          <option value="">Select HUB</option>
-          {hubs.map((hub) => (
-            <option key={hub.hub_id} value={hub.hub_id}>
-              {hub.hub_name}
-            </option>
-          ))}
-        </select>
-
-        <div className=" border-2 w-fit px-4 py-2 border-black rounded-2xl gap-4 flex">
-          <h2 className="font-bold flex flex-col justify-center">From</h2>
-          <input
-            type="date"
-            name="from_date"
-            value={searchDateTime.from_date}
-            className="border-2 px-4 py-2 rounded-2xl"
-            onChange={handleDateTimeChange}
-          />
-          <select
-            name="from_time"
-            id=""
-            className="border-2 px-4 py-2 rounded-2xl"
-            value={searchDateTime.from_time}
-            onChange={handleDateTimeChange}
-          >
-            <option value="">Select Time</option>
-            {timeOptions.map((t) => (
-              <option key={t.value} value={t.value}>
-                {t.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className=" border-2 w-fit px-4 py-2 border-black rounded-2xl gap-4 flex">
-          <h2 className="font-bold flex flex-col justify-center">To</h2>
-          <input
-            type="date"
-            name="to_date"
-            value={searchDateTime.to_date}
-            className="border-2 px-4 py-2 rounded-2xl"
-            onChange={handleDateTimeChange}
-          />
-          <select
-            name="to_time"
-            id=""
-            className="border-2 px-4 py-2 rounded-2xl"
-            value={searchDateTime.to_time}
-            onChange={handleDateTimeChange}
-          >
-            <option value="">Select Time</option>
-            {timeOptions.map((t) => (
-              <option key={t.value} value={t.value}>
-                {t.label}
-              </option>
-            ))}
-          </select>
-        </div>
-        <button
           className="border-2 border-black rounded-2xl px-4 py-2 hover:bg-black hover:text-white"
           onClick={handleFindBikes}
         >
           Find Bikes
         </button>
+        </div>
       </div>
-      <hr className="mt-4" />
 
-      <div className="gap-4 h-min-screen flex flex-wrap justify-center p-4">
-        {availableBikes.length > 0 ? (
-          availableBikes.map((bike) => (
-            <BikeCard
-              key={bike.bike_id}
-              bike_id={bike.bike_id}
-              brand={bike.brand}
-              model={bike.model}
-              image_url={bike.image_url}
-              from_date={searchDateTime.from_date}
-              from_time={searchDateTime.from_time}
-              to_date={searchDateTime.to_date}
-              to_time={searchDateTime.to_time}
-              duration={durationString}
-              onBooked ={handleOnBook}
-            />
-          ))
-        ) : (
-          <p>No Bikes found</p>
-        )}
-      </div>
+
+
+
+
+
+
     </>
   );
 };

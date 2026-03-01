@@ -1,7 +1,6 @@
 import React, { use, useContext } from "react";
 import { useState } from "react";
-import axios from "axios";
-import { useNavigate , Link } from "react-router";
+import { useNavigate, Link } from "react-router";
 import { AuthContext } from "../../../context/Authcontext.jsx";
 
 const UserLoginPage = () => {
@@ -30,10 +29,16 @@ const UserLoginPage = () => {
 
   return (
     <>
-    {/* <h3>Login</h3> */}
-      <div className="min-h-screen  flex justify-center items-center">
-        <div className="border-4 rounded-md p-10 flex flex-col items-center">
-          <input
+      <div className="min-h-screen flex flex-col bg-gray-100">
+      
+          <div className="flex justify-between items-center px-6 py-4">
+            <h1 className="text-3xl font-bold">RoveRiders</h1>
+          <h1 className="ml-auto items-center justify-center">Know more about us</h1>
+          </div>
+        
+        <div className="flex flex-1 justify-center items-center px-5">
+          <div className="border-4 rounded-md p-8 w-full max-w-md bg-white shadow-lg flex flex-col items-center py-10">
+            <input
             type="tel"
             placeholder="Phone Number"
             name="user_phone"
@@ -55,13 +60,21 @@ const UserLoginPage = () => {
           >
             Login
           </button>
-          <p>Don't Have a account , <Link to="/user/register">Register</Link></p>
+          <p>
+            Don't Have a account , <Link to="/user/register">Register</Link>
+          </p>
+          </div>
         </div>
-        
       </div>
-      
     </>
   );
 };
 
 export default UserLoginPage;
+
+{
+  /* <div className="object-contain">
+
+       
+ </div> */
+}

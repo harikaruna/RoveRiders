@@ -9,7 +9,7 @@ const AdminHomePage = () => {
     e.preventDefault();
     try {
       const res = axios.post(
-        "http://localhost:3000/admin/logout/",
+         `${API}/admin/logout/`,
         {},
         {
           withCredentials: true,

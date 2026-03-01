@@ -66,7 +66,7 @@ const AdminLoginPage = () => {
     e.preventDefault();
     try {
       const res = await axios.post(
-        "http://localhost:3000/admin/login/",
+        `${API}/admin/login/`,
         {
           hub_id: parseInt(selectedHub),
           password: password,
@@ -76,7 +76,7 @@ const AdminLoginPage = () => {
         },
       );
       const hubIdData = await axios.post(
-        "http://localhost:3000/admin/verify/",
+          `${API}/admin/verify/`,
         {},
         { withCredentials: true },
       );

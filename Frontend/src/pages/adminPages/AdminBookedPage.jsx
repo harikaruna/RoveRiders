@@ -11,7 +11,7 @@ const AdminBookedPage = () => {
     setBookedBikes([])
     try {
       const res = await axios.post(
-        "http://localhost:3000/admin/bookedBikes/",
+         `${API}/admin/bookedBikes/`,
         {},
         { withCredentials: true },
       );

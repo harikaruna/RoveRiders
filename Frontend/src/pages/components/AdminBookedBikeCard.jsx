@@ -5,7 +5,7 @@ const AdminBookedBikeCard = ({bike_id,image_url,current_status,brand,model,user_
   const handleMakePicked = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:3000/admin/makeBikePicked/",
+        `${API}/admin/makeBikePicked/`,
         { booking_id: booking_id },
         { withCredentials: true },
       );
@@ -20,7 +20,7 @@ const AdminBookedBikeCard = ({bike_id,image_url,current_status,brand,model,user_
 
   return (
     <div className="gap-5 h-min-screen m-4">
-      <div className="flex justify-center flex-wrap items-center flex-col border-2 w-fit p-4">
+      <div className="flex justify-center f items-center flex-col border-2 w-fit p-4">
         <img src={image_url} alt="" className="h-50" />
         <p>
           <b>Current status: </b>
