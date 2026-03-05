@@ -1,9 +1,10 @@
-import React, { use, useContext, useEffect, useState } from "react";
+import React, {  useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../../context/Authcontext";
 import {  useNavigate } from "react-router";
 import axios from "axios";
 import Navbar from "../components/Navbar";
 import bgImage from "../../assets/image.png"
+import toast from "react-hot-toast";
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -33,6 +34,7 @@ const UserHomePage = () => {
     }
     return times;
   };
+  
   const timeOptions = generateTimeOptions();
 
   useEffect(() => {
@@ -69,7 +71,7 @@ const UserHomePage = () => {
       }
     };
     fetchCityData();
-  }, []);
+  }, []); 
 
   const selectCityChange = (e) => {
     setSelectedCityId(e.target.value);
@@ -121,11 +123,33 @@ const UserHomePage = () => {
     }));
   };
 
-
-
-
-
+  const generateFilteredTimeOptions = ()=>{
+    const now = new Date();
+    const todayDate = now.toLocaleDateString("en-CA");
+    const isToday = searchDateTime.from_date === todayDate
+    return timeOptions.filter((time)=>{
+      if(!isToday) return true
+      const optionDateTime = new Date(`${searchDateTime.from_date}T${time.value}`);
+      return optionDateTime > now
+    })
+  }
+  
+  const filteredTimeOptions = generateFilteredTimeOptions()
+  
   const sendData = async () => {
+  const start = new Date(`${searchDateTime.from_date}T${searchDateTime.from_time}`);
+  const end = new Date(`${searchDateTime.to_date}T${searchDateTime.to_time}`);
+  const now = new Date();
+
+  if (start <= now) {
+    toast.error("Enter a valid start date and time");
+    return null;
+  }
+
+  if (end <= start) {
+    toast.error("End date/time must be after start date/time");
+    return null;
+  }
     const inputs = {
       start_datetime: searchDateTime.from_date + " " + searchDateTime.from_time,
       end_datetime: searchDateTime.to_date + " " + searchDateTime.to_time,
@@ -135,7 +159,6 @@ const UserHomePage = () => {
         displayDuration(duration.days, duration.hours, duration.mins)
       return{ inputs , durationString ,searchDateTime ,duration ,timeOptions}
   };
-
   const handleFindBikes = async (e) => {
     e.preventDefault();
     try{
@@ -200,7 +223,7 @@ const UserHomePage = () => {
               onChange={handleDateTimeChange}
             >
               <option value="">Select Time</option>
-              {timeOptions.map((t) => (
+              {filteredTimeOptions.map((t) => (
                 <option key={t.value} value={t.value}>
                   {t.label}
                 </option>
@@ -225,7 +248,7 @@ const UserHomePage = () => {
               onChange={handleDateTimeChange}
             >
               <option value="">Select Time</option>
-              {timeOptions.map((t) => (
+              {filteredTimeOptions  .map((t) => (
                 <option key={t.value} value={t.value}>
                   {t.label}
                 </option>

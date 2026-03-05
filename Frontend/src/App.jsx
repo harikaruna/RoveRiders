@@ -14,6 +14,11 @@ import AdminPickedPage from "./pages/adminPages/AdminPickedPage";
 import AdminBookedPage from "./pages/adminPages/AdminBookedPage";
 import TailwindLearn from "./pages/TailwindLearn";
 import AvailableBikes from "./pages/userPages/AvailableBikes";
+import BikeDetailsPage from "./pages/userPages/BikeDetailsPage";
+import PaymentsPage from "./pages/userPages/PaymentsPage";
+
+
+
 const App = () => {
   const { currentUser } = useContext(AuthContext);
   const UserProtectedRoutes = ({ children }) => {
@@ -39,15 +44,32 @@ const App = () => {
           </UserProtectedRoutes>
         }
       />
-            <Route
-        path="/user/availableBikes"
+      <Route
+        path="/user/bike/"
         element={
           <UserProtectedRoutes>
-            <AvailableBikes/>
+            <BikeDetailsPage />
           </UserProtectedRoutes>
         }
       />
-      
+      <Route
+        path="/user/availableBikes"
+        element={
+          <UserProtectedRoutes>
+            <AvailableBikes />
+          </UserProtectedRoutes>
+        }
+      />
+
+            <Route
+        path="/user/payment"
+        element={
+          <UserProtectedRoutes>
+            <PaymentsPage/>
+          </UserProtectedRoutes>
+        }
+      />
+
       <Route path="/user/login" element={<LoginPage />} />
       <Route path="/user/register" element={<RegisterPage />} />
 
@@ -86,8 +108,7 @@ const App = () => {
 
       <Route path="/admin/login" element={<AdminLoginPage />} />
 
-
-        <Route path="/tailwind" element={<TailwindLearn/>}/>
+      <Route path="/tailwind" element={<TailwindLearn />} />
       <Route path="/*" element={<NotFound />} />
     </Routes>
   );

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router";
+const API = import.meta.env.VITE_API_URL
 
 const AdminLoginPage = () => {
   const navigate = useNavigate();
@@ -83,7 +84,7 @@ const AdminLoginPage = () => {
       localStorage.setItem("hub_details",JSON.stringify(hubIdData.data)||null)
       navigate("/admin/home");
     } catch (err) {
-      console.log(err.response?.data);
+      console.log(err);
     }
   };
 

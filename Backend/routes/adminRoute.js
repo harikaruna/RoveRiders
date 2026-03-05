@@ -9,6 +9,7 @@ import { findBookedBikes } from "../controllers/adminContoller/findBookedBikes.j
 import { makeBikePicked } from "../controllers/adminContoller/makeBikePicked.js";
 import { findPickedBikes } from "../controllers/adminContoller/findPickedBikes.js";
 import { makeBikeDropped } from "../controllers/adminContoller/makeBikeDropped.js";
+import { findAllBikes } from "../controllers/adminContoller/findAllBikes.js";
 
 const router = express.Router();
 
@@ -19,7 +20,7 @@ router.post("/logout",logout)
 router.post("/cityDropDown",cityDropdown)
 router.post("/hubDropDown",hubDropdown)
 
-
+router.post("/allBikes",verifyToken,findAllBikes)
 router.post("/verify",verifyToken,verifyAdminLogin)
 router.post("/bookedBikes",verifyToken,findBookedBikes)
 router.post("/pickedBikes",verifyToken,findPickedBikes)
