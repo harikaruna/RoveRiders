@@ -123,10 +123,10 @@ const UserHomePage = () => {
     }));
   };
 
-  const generateFilteredTimeOptions = ()=>{
+  const generateFilteredTimeOptions = (date)=>{
     const now = new Date();
     const todayDate = now.toLocaleDateString("en-CA");
-    const isToday = searchDateTime.from_date === todayDate
+    const isToday = date === todayDate
     return timeOptions.filter((time)=>{
       if(!isToday) return true
       const optionDateTime = new Date(`${searchDateTime.from_date}T${time.value}`);
@@ -134,9 +134,23 @@ const UserHomePage = () => {
     })
   }
   
-  const filteredTimeOptions = generateFilteredTimeOptions()
+  const fromFilteredTimeOptions = generateFilteredTimeOptions(searchDateTime.from_date)
+  const toFilteredTimeOptions = generateFilteredTimeOptions(searchDateTime.to_date)
+
   
   const sendData = async () => {
+  if (
+    !selectedCityId ||
+    !selectedHubId ||
+    !searchDateTime.from_date ||
+    !searchDateTime.from_time ||
+    !searchDateTime.to_date ||
+    !searchDateTime.to_time
+  ) {
+    toast.error("Please fill all booking search fields");
+    return null;
+  }
+
   const start = new Date(`${searchDateTime.from_date}T${searchDateTime.from_time}`);
   const end = new Date(`${searchDateTime.to_date}T${searchDateTime.to_time}`);
   const now = new Date();
@@ -163,6 +177,7 @@ const UserHomePage = () => {
     e.preventDefault();
     try{
       const payload = await sendData();
+      if (!payload) return;
       navigate("/user/availableBikes",{state:payload});
     }catch(err){
       console.log(err)
@@ -173,100 +188,164 @@ const UserHomePage = () => {
 
   return (
     <>
-      <Navbar/>
-      <div className="flex justify-center sm:h-screen  sm:items-center bg-[image:var(--bg-image)] bg-cover pt-20 " style={{'--bg-image':`url(${bgImage})`}}>
-        <div className="flex flex-col gap-4 rounded-lg shadow-2xl bg-white p-6 m-4 w-full max-w-4xl sm:py-20 py-10 mb-20 justify-center item ">
-          <div className="flex gap-5 w-full ">
-            <select
-              value={selectedCityId}
-              onChange={selectCityChange}
-              className="border-2 min-w-0 flex-1"
-            >
-              <option value="">Select City</option>
-              {cities.map((city) => (
-                <option key={city.city_id} value={city.city_id}>
-                  {city.city_name}
-                </option>
-              ))}
-            </select>
+      <Navbar />
+      <div
+        className="min-h-screen bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${bgImage})` }}
+      >
+        {/* Overlay */}
+        <div className="min-h-screen bg-black/40 backdrop-blur-sm flex items-center justify-center py-12 px-4">
+          <div className="max-w-4xl w-full">
+            {/* Welcome Section */}
+            <div className="text-center mb-8" style={{ color: "#EEEEEE" }}>
+              <h1 className="text-4xl md:text-5xl font-bold mb-2" style={{ color: "#EEEEEE", textShadow: "0 2px 14px rgba(0,0,0,0.45)" }}>
+                Find Your Perfect Ride
+              </h1>
+              <p className="text-lg" style={{ color: "#EEEEEE", textShadow: "0 1px 10px rgba(0,0,0,0.4)" }}>
+                Search and book bikes in your city in just a few clicks
+              </p>
+            </div>
 
-            <select
-              className="border-2 min-w-0 flex-1"
-              value={selectedHubId}
-              onChange={(e) => {
-                setSelectedHubId(e.target.value);
-              }}
-            >
-              <option value="">Select HUB</option>
-              {hubs.map((hub) => (
-                <option key={hub.hub_id} value={hub.hub_id}>
-                  {hub.hub_name}
-                </option>
-              ))}
-            </select>
+            {/* Booking Form Card */}
+            <div className="card bg-white rounded-3xl shadow-2xl overflow-hidden">
+              <div className="p-6 md:p-10 space-y-6">
+                {/* Row 1: City and Hub */}
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Select City
+                    </label>
+                    <select
+                      value={selectedCityId}
+                      onChange={selectCityChange}
+                      className="w-full"
+                    >
+                      <option value="">Choose a city...</option>
+                      {cities.map((city) => (
+                        <option key={city.city_id} value={city.city_id}>
+                          {city.city_name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Select Hub
+                    </label>
+                    <select
+                      className="w-full"
+                      value={selectedHubId}
+                      onChange={(e) => {
+                        setSelectedHubId(e.target.value);
+                      }}
+                    >
+                      <option value="">Choose a hub...</option>
+                      {hubs.map((hub) => (
+                        <option key={hub.hub_id} value={hub.hub_id}>
+                          {hub.hub_name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Divider */}
+                <div className="border-t border-gray-200"></div>
+
+                {/* Row 2: From Date and Time */}
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-900 mb-4">
+                    Pick-up
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-2">
+                        Date
+                      </label>
+                      <input
+                        type="date"
+                        name="from_date"
+                        value={searchDateTime.from_date}
+                        className="w-full"
+                        onChange={handleDateTimeChange}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-2">
+                        Time
+                      </label>
+                      <select
+                        name="from_time"
+                        className="w-full"
+                        value={searchDateTime.from_time}
+                        onChange={handleDateTimeChange}
+                      >
+                        <option value="">Select time</option>
+                        {fromFilteredTimeOptions.map((t) => (
+                          <option key={t.value} value={t.value}>
+                            {t.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Row 3: To Date and Time */}
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-900 mb-4">
+                    Drop-off
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-2">
+                        Date
+                      </label>
+                      <input
+                        type="date"
+                        name="to_date"
+                        value={searchDateTime.to_date}
+                        className="w-full"
+                        onChange={handleDateTimeChange}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-gray-600 mb-2">
+                        Time
+                      </label>
+                      <select
+                        name="to_time"
+                        className="w-full"
+                        value={searchDateTime.to_time}
+                        onChange={handleDateTimeChange}
+                      >
+                        <option value="">Select time</option>
+                        {toFilteredTimeOptions.map((t) => (
+                          <option key={t.value} value={t.value}>
+                            {t.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Search Button */}
+                <button
+                  className="btn btn-primary w-full py-4 text-lg font-semibold mt-6"
+                  onClick={handleFindBikes}
+                >
+                  Search Bikes
+                </button>
+              </div>
+            </div>
+
           </div>
-          <div className="flex gap-3 w-full">
-            <input
-              type="date"
-              name="from_date"
-              value={searchDateTime.from_date}
-              className="border-2 flex-1 min-w-0 p-2"
-              onChange={handleDateTimeChange}
-              placeholder="From Date "
-            />
-
-            <select
-              name="from_time"
-              id=""
-              className="border-2 flex-1 min-w-0 p-2"
-              value={searchDateTime.from_time}
-              onChange={handleDateTimeChange}
-            >
-              <option value="">Select Time</option>
-              {filteredTimeOptions.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex gap-3 w-full">
-            <input
-              type="date"
-              name="to_date"
-              value={searchDateTime.to_date}
-              className="border-2 flex-1 min-w-0 p-2"
-              onChange={handleDateTimeChange}
-            />
-
-            <select
-              name="to_time"
-              id=""
-              className="border-2 flex-1 min-w-0 p-2"
-              value={searchDateTime.to_time}
-              onChange={handleDateTimeChange}
-            >
-              <option value="">Select Time</option>
-              {filteredTimeOptions  .map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <button
-          className="border-2 border-black rounded-2xl px-4 py-2 hover:bg-black hover:text-white"
-          onClick={handleFindBikes}
-        >
-          Find Bikes
-        </button>
         </div>
       </div>
-
-
-
-
 
 
 

@@ -10,6 +10,7 @@ import { makeBikePicked } from "../controllers/adminContoller/makeBikePicked.js"
 import { findPickedBikes } from "../controllers/adminContoller/findPickedBikes.js";
 import { makeBikeDropped } from "../controllers/adminContoller/makeBikeDropped.js";
 import { findAllBikes } from "../controllers/adminContoller/findAllBikes.js";
+import { inMaintenance , currentlyPicked , availableBikes , hubDetails} from "../controllers/adminContoller/adminDashboard.js";
 
 const router = express.Router();
 
@@ -26,6 +27,14 @@ router.post("/bookedBikes",verifyToken,findBookedBikes)
 router.post("/pickedBikes",verifyToken,findPickedBikes)
 router.post("/makeBikePicked",verifyToken,makeBikePicked)
 router.post("/makeBikeDropped",verifyToken,makeBikeDropped)
+
+
+//Dashboard
+router.post("/inMaintenance",verifyToken,inMaintenance)
+router.post("/currentlyPicked",verifyToken,currentlyPicked)
+router.post("/availableBikes",verifyToken,availableBikes)
+router.post("/hubDetails",verifyToken,hubDetails)
+
 
 
 export default router;  

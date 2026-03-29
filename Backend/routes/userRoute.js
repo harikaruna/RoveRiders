@@ -9,6 +9,8 @@ import { findBikes } from "../controllers/userController/findBikes.js";
 import { bookBike } from "../controllers/userController/bookBike.js";
 import { bikeDetails } from "../controllers/userController/bikeDetails.js";
 import { makePayment } from "../controllers/userController/makePayments.js";
+import { findUserBookings } from "../controllers/userController/findUserBookings.js";
+import { cancelUserBooking } from "../controllers/userController/cancelUserBooking.js";
 
 const router = express.Router();
 
@@ -23,6 +25,8 @@ router.post("/findBikes",verifyToken,findBikes);
 router.post("/bookBike",verifyToken,bookBike)
 router.post("/bike/",verifyToken,bikeDetails)
 router.post("/payment/",verifyToken,makePayment)
+router.post("/bookings",verifyToken,findUserBookings)
+router.post("/cancelBooking",verifyToken,cancelUserBooking)
 
 export default router;
 

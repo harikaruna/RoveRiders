@@ -16,7 +16,8 @@ import TailwindLearn from "./pages/TailwindLearn";
 import AvailableBikes from "./pages/userPages/AvailableBikes";
 import BikeDetailsPage from "./pages/userPages/BikeDetailsPage";
 import PaymentsPage from "./pages/userPages/PaymentsPage";
-
+import AdminAddBikes from "./pages/adminPages/AdminAddBIkes";
+import UserDashboardPage from "./pages/userPages/UserDashboardPage";
 
 
 const App = () => {
@@ -40,10 +41,19 @@ const App = () => {
         path="/user/home"
         element={
           <UserProtectedRoutes>
+            <UserDashboardPage />
+          </UserProtectedRoutes>
+        }
+      />
+      <Route
+        path="/user/booking"
+        element={
+          <UserProtectedRoutes>
             <HomePage />
           </UserProtectedRoutes>
         }
       />
+      <Route path="/user/dashboard" element={<Navigate to="/user/home" replace />} />
       <Route
         path="/user/bike/"
         element={
@@ -106,9 +116,27 @@ const App = () => {
         }
       />
 
+            <Route
+        path="/admin/addBike"
+        element={
+          <AdminProtectedRoutes>
+            <AdminAddBikes />
+          </AdminProtectedRoutes>
+        }
+      />
+      
+                  {/* <Route
+        path="/admin/bikeDetail"
+        element={
+          <AdminProtectedRoutes>
+            <AdminBikeDetail/>
+          </AdminProtectedRoutes>
+        }
+      /> */}
+
+
       <Route path="/admin/login" element={<AdminLoginPage />} />
 
-      <Route path="/tailwind" element={<TailwindLearn />} />
       <Route path="/*" element={<NotFound />} />
     </Routes>
   );

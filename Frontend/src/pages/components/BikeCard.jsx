@@ -55,7 +55,7 @@ const BikeCard = ({
   };
 
   const total_amount = Math.floor(calculatePrice());
-  const security_deposit = Math.floor((total_amount*25)/100)
+  const security_deposit = Math.floor((total_amount * 25) / 100);
 
   const handleBikeCardClick = async () => {
     navigate("/user/bike/", {
@@ -65,7 +65,7 @@ const BikeCard = ({
         from_time: from_time,
         to_date: to_date,
         to_time: to_time,
-        price:total_amount,
+        price: total_amount,
       },
     });
   };
@@ -78,61 +78,82 @@ const BikeCard = ({
         "You Have To Verify Your Driving License Before Booking",
       );
     }
-    return navigate("/user/payment",{state:{
-      bike_id,
-      from_date,
-      from_time,
-      to_date,
-      to_time,
-      total_amount,
-      security_deposit,
-      is_completed:1,
-      payment_type:"SD"
-
-    }})
+    return navigate("/user/payment", {
+      state: {
+        bike_id,
+        from_date,
+        from_time,
+        to_date,
+        to_time,
+        total_amount,
+        security_deposit,
+        is_completed: 1,
+        payment_type: "SD",
+      },
+    });
   };
 
   return (
-    <div className="gap-4 h-min-screen transition-transform duration-300 hover:scale-105 ">
+    <div className="w-full sm:w-72 h-full transition-transform duration-300 hover:scale-105">
       <div
-        className="mt-4 ml-3 w-fit flex  flex-col items-center justify-center border-2 p-5 glass-card"
+        className="card overflow-hidden cursor-pointer h-full flex flex-col bg-white"
         onClick={handleBikeCardClick}
       >
-        <img
-          src={image_url}
-          alt={brand + " " + model + "'s Image"}
-          className="h-50"
-        />
-        <h1 className="flex justify-center mt-5">Brand: {brand}</h1>
-        <h1 className="flex justify-center">Model :{model}</h1>
-        <h1>
-          <b>Price:</b>
-          {total_amount}
-        </h1>
-        <p>Duration:{durationString} </p>
-        <button
-          className="border-2 border-black rounded-2xl px-4 py-2 mt-2 hover:bg-black hover:text-white"
-          onClick={handleBookClick}
-        >
-          Book Now
-        </button>
+        {/* Image Section */}
+        <div className="relative bg-white p-4 h-48 flex items-center justify-center overflow-hidden">
+          <img
+            src={image_url}
+            alt={brand + " " + model}
+            className="h-full object-contain"
+          />
+        </div>
+
+        {/* Content Section */}
+        <div className="p-4 flex-1 flex flex-col">
+          {/* Bike Info */}
+          <div className="mb-3">
+            <h3 className="text-lg font-bold text-gray-900 mb-1">
+              {brand} {model}
+            </h3>
+            <p className="text-xs text-gray-500">Premium Quality Bike</p>
+          </div>
+
+          {/* Duration */}
+          <div className="mb-3 p-2 bg-blue-50 rounded-lg">
+            <p className="text-xs text-gray-600">
+              <span className="font-semibold text-gray-900">Duration:</span>
+              <br />
+              {durationString || "Select dates for duration"}
+            </p>
+          </div>
+
+          {/* Price */}
+          <div className="mb-4">
+            <p className="text-gray-600 text-sm mb-1">Total Price</p>
+            <p className="text-3xl font-bold text-blue-600">₹{total_amount}</p>
+            <p className="text-xs text-gray-500 mt-1">
+              + ₹{security_deposit} security deposit
+            </p>
+          </div>
+
+          {/* Buttons */}
+          <div className="flex gap-2 mt-auto">
+            <button
+              onClick={handleBikeCardClick}
+              className="flex-1 btn btn-outline text-sm py-2"
+            >
+              View Details
+            </button>
+            <button
+              onClick={handleBookClick}
+              className="flex-1 btn btn-primary text-sm py-2"
+            >
+              Book Now
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
 };
 export default BikeCard;
-
-/*      
-
-, type, engine_cc, fuel_type, year, color, registration_number, availability_status, mileage, insurance_expiry, last_service_date,
-
-<h1>Type: {type}</h1>
-      <h1>Engine CC: {engine_cc}</h1>
-      <h1>Fuel Type: {fuel_type}</h1>
-      <h1>Year of Manufacture: {year}</h1>
-      <h1>Colour: {color}</h1>
-      <h1>Registeration Number: {registration_number}</h1>
-      <h1>Availability Status: {availability_status}</h1>
-      <h1>Mileage: {mileage}</h1>
-      <h1>Insurance Expiry: {insurance_expiry.split("T")[0]}</h1>
-      <h1>Last Service Date: {last_service_date.split("T")[0]}</h1>*/

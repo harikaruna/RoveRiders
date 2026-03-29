@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router";
-const API = import.meta.env.VITE_API_URL
+import toast from "react-hot-toast";
+
+const API = import.meta.env.VITE_API_URL;
 
 const AdminLoginPage = () => {
   const navigate = useNavigate();
@@ -11,12 +13,13 @@ const AdminLoginPage = () => {
   const [selectedCity, setSelectedCity] = useState("");
   const [selectedHub, setSelectedHub] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchCities = async () => {
       try {
         const res = await axios.post(
-          "http://localhost:3000/admin/cityDropDown/",
+          `${API}/admin/cityDropDown/`,
           {},
           {
             withCredentials: true,
@@ -25,6 +28,7 @@ const AdminLoginPage = () => {
         setCities(res.data);
       } catch (err) {
         console.log(err);
+        toast.error("Failed to load cities");
       }
     };
     fetchCities();
@@ -37,9 +41,10 @@ const AdminLoginPage = () => {
 
   useEffect(() => {
     const fectHubs = async () => {
+      if (!selectedCity) return;
       try {
         const res = await axios.post(
-          "http://localhost:3000/admin/hubDropDown/",
+          `${API}/admin/hubDropDown/`,
           { city_id: selectedCity },
           {
             withCredentials: true,
@@ -48,13 +53,13 @@ const AdminLoginPage = () => {
         setHubs(res.data);
       } catch (err) {
         console.log(err);
+        toast.error("Failed to load hubs");
       }
     };
     fectHubs();
   }, [selectedCity]);
 
   const handleHubChange = (e) => {
-    console.log(selectedHub);
     setSelectedHub(e.target.value);
   };
 
@@ -65,6 +70,11 @@ const AdminLoginPage = () => {
 
   const handleLoginClick = async (e) => {
     e.preventDefault();
+    if (!selectedCity || !selectedHub || !password) {
+      toast.error("Please fill all fields");
+      return;
+    }
+    setLoading(true);
     try {
       const res = await axios.post(
         `${API}/admin/login/`,
@@ -77,62 +87,108 @@ const AdminLoginPage = () => {
         },
       );
       const hubIdData = await axios.post(
-          `${API}/admin/verify/`,
+        `${API}/admin/verify/`,
         {},
         { withCredentials: true },
       );
-      localStorage.setItem("hub_details",JSON.stringify(hubIdData.data)||null)
+      localStorage.setItem("hub_details", JSON.stringify(hubIdData.data) || null);
+      toast.success("Admin login successful!");
       navigate("/admin/home");
     } catch (err) {
       console.log(err);
+      toast.error("Invalid credentials. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="gap-4 min-h-screen flex-col  flex justify-center items-center ">
-      <div className="border-2 p-10 gap-y-8 flex flex-col items-center">
-        <select
-          name=""
-          id=""
-          className="border-2 rounded-3xl px-6 py-2"
-          value={selectedCity}
-          onChange={handleCityChange}
-        >
-          <option value="">Select City</option>
-          {cities.map((city) => (
-            <option value={city.city_id} key={city.city_id}>
-              {city.city_name}
-            </option>
-          ))}
-        </select>
-        {/* TestHubPassword */}
-        <select
-          name=""
-          id=""
-          className="border-2 rounded-3xl px-6 py-2"
-          value={selectedHub}
-          onChange={handleHubChange}
-        >
-          <option value="">Select Hub</option>
-          {hubs.map((hub) => (
-            <option value={hub.hub_id} key={hub.hub_id}>
-              {hub.hub_name}
-            </option>
-          ))}
-        </select>
-        <input
-          type="text"
-          className="border-2 rounded-4xl p-3 "
-          placeholder="Password"
-          value={password}
-          onChange={handlePasswordChange}
-        />
-        <button
-          className="border-2 rounded-2xl px-4 py-2 hover:text-white hover:bg-black"
-          onClick={handleLoginClick}
-        >
-          Login Admin
-        </button>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex flex-col">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200 px-6 py-4 md:px-12 md:py-6">
+        <div className="max-w-7xl mx-auto flex items-center gap-3">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">RoveRiders</h1>
+            <p className="text-sm text-gray-500">Admin Portal</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex items-center justify-center px-4 py-8 md:px-6">
+        <div className="w-full max-w-md">
+          <div className="card bg-white overflow-hidden rounded-2xl shadow-2xl">
+            {/* Card Header */}
+            <div className="bg-gradient-to-r from-amber-600 to-amber-700 px-6 py-8">
+              <h2 className="text-2xl font-bold text-white text-center">Admin Login</h2>
+              <p className="text-amber-100 text-center mt-2">Access your hub dashboard</p>
+            </div>
+
+            {/* Card Body */}
+            <form onSubmit={handleLoginClick} className="p-6 md:p-8 space-y-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Select City
+                </label>
+                <select
+                  value={selectedCity}
+                  onChange={handleCityChange}
+                  className="w-full"
+                  required
+                >
+                  <option value="">Choose a city...</option>
+                  {cities.map((city) => (
+                    <option value={city.city_id} key={city.city_id}>
+                      {city.city_name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Select Hub
+                </label>
+                <select
+                  value={selectedHub}
+                  onChange={handleHubChange}
+                  className="w-full"
+                  required
+                  disabled={!selectedCity}
+                >
+                  <option value="">Choose a hub...</option>
+                  {hubs.map((hub) => (
+                    <option value={hub.hub_id} key={hub.hub_id}>
+                      {hub.hub_name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  placeholder="Enter hub password"
+                  value={password}
+                  onChange={handlePasswordChange}
+                  required
+                  className="w-full"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn btn-secondary w-full py-3 font-semibold"
+              >
+                {loading ? "Logging in..." : "Login to Dashboard"}
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   );

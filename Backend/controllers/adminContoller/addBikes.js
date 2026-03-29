@@ -4,7 +4,7 @@ export const addBikes = (req,res) =>{
     const q = "Insert into bike (bike_id, hub_id, brand, model, type, engine_cc, fuel_type, year, color, registration_number, price_per_hour, price_per_day, mileage, insurance_expiry, last_service_date, image_url, is_active, created_at, updated_at) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,Now(),Now())"
     const values = [
     req.body.bike_id,
-    req.body.hub_id,
+    req.id,
     req.body.brand,
     req.body.model,
     req.body.type,
