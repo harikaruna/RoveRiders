@@ -33,31 +33,30 @@ const UserLoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex flex-col">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4 md:px-12 md:py-6">
-        <div className="max-w-7xl mx-auto flex items-center gap-3">
+    <div className="app-shell flex min-h-screen flex-col">
+      <header className="glass-topbar px-6 py-4">
+        <div className="page-wrap flex items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">RoveRiders</h1>
-            <p className="text-sm text-gray-500">Premium Bike Rental Service</p>
+            <h1 className="modern-title text-4xl text-slate-900">RoveRiders</h1>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Rider Access</p>
           </div>
+          <Link to="/" className="btn-modern btn-modern-ghost text-sm">
+            Home
+          </Link>
         </div>
-      </div>
+      </header>
 
-      {/* Main Content */}
-      <div className="flex-1 flex items-center justify-center px-4 py-8 md:px-6">
-        <div className="w-full max-w-md">
-          <div className="card bg-white overflow-hidden">
-            {/* Card Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-8">
-              <h2 className="text-2xl font-bold text-white text-center">Welcome Back</h2>
-              <p className="text-blue-100 text-center mt-2">Sign in to your account</p>
+      <main className="app-section flex flex-1 items-center">
+        <div className="page-wrap">
+          <div className="mx-auto w-full max-w-md modern-panel overflow-hidden">
+            <div className="auth-hero px-6 py-8">
+              <h2 className="text-center text-2xl font-bold text-white">Welcome Back</h2>
+              <p className="auth-hero-subtitle mt-2 text-center">Sign in to continue your ride</p>
             </div>
 
-            {/* Card Body */}
             <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Phone Number
                 </label>
                 <input
@@ -67,12 +66,12 @@ const UserLoginPage = () => {
                   value={formData.user_phone}
                   onChange={handleChange}
                   required
-                  className="w-full"
+                  className="input-modern"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Password
                 </label>
                 <input
@@ -82,35 +81,33 @@ const UserLoginPage = () => {
                   value={formData.user_password}
                   onChange={handleChange}
                   required
-                  className="w-full"
+                  className="input-modern"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="btn btn-primary w-full py-3"
+                className="btn-modern btn-modern-primary w-full py-3"
               >
                 {loading ? "Signing in..." : "Sign In"}
               </button>
             </form>
 
-            {/* Card Footer */}
-            <div className="px-6 py-4 md:px-8 bg-gray-50 border-t border-gray-200">
-              <p className="text-center text-gray-700 text-sm">
+            <div className="border-t border-slate-200 bg-slate-50 px-6 py-4 md:px-8">
+              <p className="text-center text-sm text-slate-700">
                 Don't have an account?{" "}
                 <Link
                   to="/user/register"
-                  className="text-blue-600 font-semibold hover:text-blue-700 transition-colors"
+                  className="font-semibold text-sky-700 transition-colors hover:text-sky-800"
                 >
                   Create one now
                 </Link>
               </p>
             </div>
           </div>
-
         </div>
-      </div>
+      </main>
     </div>
   );
 };

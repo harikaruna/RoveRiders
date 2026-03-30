@@ -1,22 +1,44 @@
 import React from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import ConfirmModal from "./ConfirmModal";
+import { useNavigate } from "react-router";
 
 const API = import.meta.env.VITE_API_URL;
 
 const AdminBookedBikeCard = ({
   bike_id,
   image_url,
-  current_status,
   brand,
   model,
+  registration_number,
   user_name,
   booking_id,
   start_datetime,
-  end_datetime,
   onPick,
+  booking,
 }) => {
+  const navigate = useNavigate();
+  const [showConfirm, setShowConfirm] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
+
+  const openBookingDetails = () => {
+    navigate("/admin/bookingDetail", { state: { booking: booking || null } });
+  };
+
   const handleMakePicked = async () => {
+    const startTime = new Date(start_datetime);
+    const now = new Date();
+
+    // Prevent Marked as Pickup before start time 
+    // if (now < startTime) {
+    //   toast.error(`Cannot pick up before ${startTime.toLocaleString()}`);
+    //   setShowConfirm(false);
+    //   return;
+    // }
+
+    setLoading(true);
+
     try {
       const res = await axios.post(
         `${API}/admin/makeBikePicked/`,
@@ -26,10 +48,13 @@ const AdminBookedBikeCard = ({
       if (typeof onPick === "function") {
         await onPick();
       }
+      setShowConfirm(false);
       toast.success("Pick-up confirmed!");
     } catch (err) {
       console.log(err);
       toast.error("Failed to confirm pick-up");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -53,65 +78,72 @@ const AdminBookedBikeCard = ({
 
   const from_date = start_datetime.split("T")[0];
   const from_time = start_datetime.split("T")[1];
-  const to_date = end_datetime.split("T")[0];
-  const to_time = end_datetime.split("T")[1];
-
   return (
     <div className="w-full sm:w-80">
-      <div className="card bg-white overflow-hidden h-full flex flex-col hover:shadow-lg transition-all">
-        {/* Bike Image */}
-        <div className="relative bg-gradient-to-b from-gray-100 to-gray-50 p-4 h-40 flex items-center justify-center overflow-hidden">
+      <div
+        className="modern-panel lift-hover flex h-full cursor-pointer flex-col overflow-hidden"
+        role="button"
+        tabIndex={0}
+        onClick={openBookingDetails}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openBookingDetails();
+          }
+        }}
+      >
+        <div className="relative flex h-40 items-center justify-center overflow-hidden border-b border-slate-200 bg-linear-to-br from-slate-100 to-amber-50 p-4">
           <img
             src={image_url}
             alt={brand + " " + model}
             className="h-full object-contain"
           />
-          <div className="absolute top-3 right-3 bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
-            {current_status}
-          </div>
         </div>
 
-        {/* Content */}
-        <div className="p-4 flex-1 flex flex-col">
-          {/* Bike Info */}
+        <div className="flex flex-1 flex-col p-4">
           <div className="mb-4">
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-bold text-slate-900">
               {brand} {model}
             </h3>
-            <p className="text-xs text-gray-500 mt-1">Booking ID: {booking_id}</p>
+            <p className="mt-1 text-xs text-slate-500">
+              Registration No: {registration_number || "-"}
+            </p>
           </div>
 
-          {/* User Info */}
-          <div className="mb-4 p-3 bg-blue-50 rounded-lg">
-            <p className="text-xs text-gray-600 mb-1">Booked by</p>
-            <p className="font-semibold text-gray-900">{user_name}</p>
+          <div className="mb-4 rounded-lg bg-sky-50 p-3">
+            <p className="mb-1 text-xs text-slate-600">Booked by</p>
+            <p className="font-semibold text-slate-900">{user_name}</p>
           </div>
 
-          {/* DateTime Info */}
-          <div className="space-y-3 mb-4">
-            <div className="p-3 bg-green-50 rounded-lg border border-green-100">
-              <p className="text-xs text-gray-600 font-semibold mb-1">Pick-up</p>
-              <p className="text-sm text-gray-900">
+          <div className="mb-4">
+            <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-3">
+              <p className="mb-1 text-xs font-semibold text-slate-600">Pick-up</p>
+              <p className="text-sm text-slate-900">
                 {formatDateTime(from_time, from_date)}
               </p>
             </div>
-            <div className="p-3 bg-orange-50 rounded-lg border border-orange-100">
-              <p className="text-xs text-gray-600 font-semibold mb-1">
-                Drop-off
-              </p>
-              <p className="text-sm text-gray-900">
-                {formatDateTime(to_time, to_date)}
-              </p>
-            </div>
           </div>
 
-          {/* Action Button */}
           <button
-            className="btn btn-primary w-full mt-auto py-3 font-semibold"
-            onClick={handleMakePicked}
+            className="btn-modern btn-modern-primary mt-auto w-full py-3"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowConfirm(true);
+            }}
+            disabled={loading}
           >
-            Mark as Picked Up
+            {loading ? "Processing..." : "Mark as Picked Up"}
           </button>
+
+          <ConfirmModal
+            open={showConfirm}
+            title="Confirm Pick-up"
+            message="Mark this booking as picked up?"
+            confirmText="Yes, Confirm"
+            onConfirm={handleMakePicked}
+            onCancel={() => setShowConfirm(false)}
+            loading={loading}
+          />
         </div>
       </div>
     </div>

@@ -26,95 +26,85 @@ const AdminNavbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-white shadow-md border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo and Hub Info */}
-          <Link to="/admin/home" className="flex items-center gap-3 group">
+    <nav className="sticky top-0 z-50 glass-topbar">
+      <div className="page-wrap">
+        <div className="flex min-h-16 items-center justify-between gap-3 py-2">
+          <Link to="/admin/home" className="group flex items-center gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+              <h1 className="modern-title text-3xl text-slate-900 transition-colors group-hover:text-sky-700">
                 RoveRiders
               </h1>
-              <p className="text-xs text-gray-500">Admin Dashboard</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">Admin Dashboard</p>
             </div>
           </Link>
 
-          {/* Center Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden items-center gap-6 md:flex">
             <Link
               to="/admin/home"
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+              className="text-sm font-semibold text-slate-700 transition-colors hover:text-sky-700"
             >
               Dashboard
             </Link>
             <Link
               to="/admin/all"
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+              className="text-sm font-semibold text-slate-700 transition-colors hover:text-sky-700"
             >
               All Bikes
             </Link>
             <Link
               to="/admin/booked"
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+              className="text-sm font-semibold text-slate-700 transition-colors hover:text-sky-700"
             >
               Booked
             </Link>
             <Link
               to="/admin/picked"
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+              className="text-sm font-semibold text-slate-700 transition-colors hover:text-sky-700"
             >
               Picked
             </Link>
-            <Link
-              to="/admin/addBikes"
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
-            >
-              Add Bikes
-            </Link>
           </div>
 
-          {/* Right Section */}
-          <div className="flex items-center gap-4">
-            <div className="hidden md:block text-right">
-              <p className="text-sm font-medium text-gray-900">
+          <div className="flex items-center gap-3">
+            <div className="hidden text-right md:block">
+              <p className="text-sm font-semibold text-slate-900">
                 {hubDetails?.hub_name || "Hub Admin"}
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-slate-500">
                 {hubDetails?.city_name || ""}
               </p>
             </div>
             <button
               onClick={handleLogoutClick}
-              className="btn btn-outline text-sm px-4 py-2"
+              className="btn-modern btn-modern-ghost text-sm"
             >
               Logout
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        <div className="md:hidden flex gap-4 py-2 px-2 bg-gray-50 border-t border-gray-200">
+        <div className="flex gap-4 overflow-x-auto border-t border-slate-200/70 py-2 md:hidden">
           <Link
             to="/admin/home"
-            className="text-xs text-gray-700 hover:text-blue-600 font-medium"
+            className="text-xs font-semibold text-slate-700"
           >
             Dashboard
           </Link>
           <Link
             to="/admin/all"
-            className="text-xs text-gray-700 hover:text-blue-600 font-medium"
+            className="text-xs font-semibold text-slate-700"
           >
             All Bikes
           </Link>
           <Link
             to="/admin/booked"
-            className="text-xs text-gray-700 hover:text-blue-600 font-medium"
+            className="text-xs font-semibold text-slate-700"
           >
             Booked
           </Link>
           <Link
             to="/admin/picked"
-            className="text-xs text-gray-700 hover:text-blue-600 font-medium"
+            className="text-xs font-semibold text-slate-700"
           >
             Picked
           </Link>

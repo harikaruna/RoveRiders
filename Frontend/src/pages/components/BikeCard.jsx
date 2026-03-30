@@ -8,6 +8,7 @@ const BikeCard = ({
   bike_id,
   brand,
   model,
+  bike_type,
   image_url,
   from_date,
   from_time,
@@ -21,6 +22,9 @@ const BikeCard = ({
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user"));
   const isVerified = user?.is_verified;
+  const bikeTypeLabel = String(bike_type || "Standard")
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 
   const calculatePrice = () => {
     const days = Number(duration?.days ?? 0);
@@ -94,59 +98,55 @@ const BikeCard = ({
   };
 
   return (
-    <div className="w-full sm:w-72 h-full transition-transform duration-300 hover:scale-105">
+    <div className="h-full w-full sm:w-72">
       <div
-        className="card overflow-hidden cursor-pointer h-full flex flex-col bg-white"
+        className="modern-panel lift-hover flex h-full cursor-pointer flex-col overflow-hidden"
         onClick={handleBikeCardClick}
       >
-        {/* Image Section */}
-        <div className="relative bg-white p-4 h-48 flex items-center justify-center overflow-hidden">
+        <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-slate-200 bg-linear-to-br from-slate-50 to-cyan-50 p-4">
           <img
             src={image_url}
             alt={brand + " " + model}
-            className="h-full object-contain"
+            className="h-full w-full scale-110 object-contain"
           />
         </div>
 
-        {/* Content Section */}
-        <div className="p-4 flex-1 flex flex-col">
-          {/* Bike Info */}
+        <div className="flex flex-1 flex-col p-4">
           <div className="mb-3">
-            <h3 className="text-lg font-bold text-gray-900 mb-1">
+            <h3 className="mb-1 text-lg font-bold text-slate-900">
               {brand} {model}
             </h3>
-            <p className="text-xs text-gray-500">Premium Quality Bike</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
+              {bikeTypeLabel}
+            </p>
           </div>
 
-          {/* Duration */}
-          <div className="mb-3 p-2 bg-blue-50 rounded-lg">
-            <p className="text-xs text-gray-600">
-              <span className="font-semibold text-gray-900">Duration:</span>
+          <div className="mb-3 rounded-lg bg-sky-50 p-2.5">
+            <p className="text-xs text-slate-600">
+              <span className="font-semibold text-slate-900">Duration:</span>
               <br />
               {durationString || "Select dates for duration"}
             </p>
           </div>
 
-          {/* Price */}
           <div className="mb-4">
-            <p className="text-gray-600 text-sm mb-1">Total Price</p>
-            <p className="text-3xl font-bold text-blue-600">₹{total_amount}</p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="mb-1 text-sm text-slate-600">Total Price</p>
+            <p className="text-3xl font-bold text-cyan-700">₹{total_amount}</p>
+            <p className="mt-1 text-xs text-slate-500">
               + ₹{security_deposit} security deposit
             </p>
           </div>
 
-          {/* Buttons */}
-          <div className="flex gap-2 mt-auto">
+          <div className="mt-auto flex gap-2">
             <button
               onClick={handleBikeCardClick}
-              className="flex-1 btn btn-outline text-sm py-2"
+              className="btn-modern btn-modern-ghost flex-1 text-sm"
             >
               View Details
             </button>
             <button
               onClick={handleBookClick}
-              className="flex-1 btn btn-primary text-sm py-2"
+              className="btn-modern btn-modern-primary flex-1 text-sm"
             >
               Book Now
             </button>

@@ -3,10 +3,9 @@ import { useNavigate } from "react-router";
 
 const LandingPage = () => {
   const navigate = useNavigate();
-  const handleUserClick = (e) => {
-    navigate("/user/home");
+  const handleUserClick = () => {
     localStorage.clear();
-    navigate("/user/home");
+    navigate("/user/login");
   };
   const handleAdminClick = (e) => {
     e.preventDefault();
@@ -15,103 +14,52 @@ const LandingPage = () => {
   };
   
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex flex-col">
-      {/* Navigation */}
-      <nav className="flex items-center justify-between px-6 py-4 md:px-12">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">
-          RoveRiders
-        </h1>
-        <p className="text-blue-100 text-sm md:text-base">Premium Bike Rental Service</p>
-      </nav>
+    <div className="landing-shell min-h-screen overflow-hidden bg-[#041a24] text-slate-100">
+      <div className="landing-orb landing-orb-left" aria-hidden="true" />
+      <div className="landing-orb landing-orb-right" aria-hidden="true" />
 
-      {/* Hero Section */}
-      <div className="flex-1 flex items-center justify-center px-6 md:px-12">
-        <div className="max-w-4xl w-full">
-          {/* Main Content */}
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">
-              Your Journey Starts Here
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 py-8 md:px-10 lg:px-16">
+        <nav className="flex items-center justify-between">
+          <div>
+            <p className="tracking-[0.22em] text-xs uppercase text-cyan-200">Ride,Explore,Repeat.</p>
+            <h1 className="landing-brand text-3xl sm:text-4xl">RoveRiders</h1>
+          </div>
+          <div className="hidden rounded-full border border-cyan-300/35 bg-cyan-100/10 px-4 py-2 text-sm text-cyan-100 backdrop-blur-sm sm:block">
+            Go out | Explore | Live.
+          </div>
+        </nav>
+
+        <main className="flex flex-1 items-center justify-center py-12 sm:py-16">
+          <section className="reveal-up w-full max-w-3xl rounded-2xl border border-slate-200/70 bg-white/95 px-6 py-10 text-center shadow-2xl backdrop-blur-sm sm:px-10">
+            <h2 className="landing-headline text-4xl leading-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              Welcome to RoveRiders
             </h2>
-            <p className="text-lg md:text-xl text-blue-100 mb-8">
-              Choose your role and explore our world-class bike rental service
+            <p className="mx-auto mt-5 max-w-2xl text-base text-slate-700 sm:text-lg">
+              RoveRiders is a bike rental platform where users can browse and book bikes with ease, and admins can manage fleets, bookings, and ride operations from one place.
             </p>
-          </div>
 
-          {/* Role Selection Cards */}
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* User Card */}
-            <div
-              onClick={handleUserClick}
-              className="card cursor-pointer group overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl bg-white"
-            >
-              <div className="p-8 md:p-10 text-center">
-                <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-                  User
-                </h3>
-                <p className="text-gray-600 mb-6 text-base">
-                  Discover and book premium bikes easily. Lock in your adventure today.
-                </p>
-                <ul className="text-left space-y-2 mb-8 text-gray-700 text-sm">
-                  <li className="flex items-center gap-2">
-                    Browse Available Bikes
-                  </li>
-                  <li className="flex items-center gap-2">
-                    Secure Booking System
-                  </li>
-                  <li className="flex items-center gap-2">
-                    Easy Payment
-                  </li>
-                  <li className="flex items-center gap-2">
-                    Track Your Rides
-                  </li>
-                </ul>
-                <button className="btn btn-primary w-full">
-                  Get Started as User
-                </button>
-              </div>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={handleUserClick}
+                className="btn-modern btn-modern-primary shadow-lg sm:min-w-44"
+              >
+                Continue as User
+              </button>
+              <button
+                type="button"
+                onClick={handleAdminClick}
+                className="btn-modern btn-modern-ghost sm:min-w-44"
+              >
+                Admin Login
+              </button>
             </div>
+          </section>
+        </main>
 
-            {/* Admin Card */}
-            <div
-              onClick={handleAdminClick}
-              className="card cursor-pointer group overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl bg-white"
-            >
-              <div className="p-8 md:p-10 text-center">
-                <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-                  Admin
-                </h3>
-                <p className="text-gray-600 mb-6 text-base">
-                  Manage and monitor your bike fleet with ease and efficiency.
-                </p>
-                <ul className="text-left space-y-2 mb-8 text-gray-700 text-sm">
-                  <li className="flex items-center gap-2">
-                    Manage Bike Fleet
-                  </li>
-                  <li className="flex items-center gap-2">
-                    Track Bookings
-                  </li>
-                  <li className="flex items-center gap-2">
-                    Monitor Inventory
-                  </li>
-                  <li className="flex items-center gap-2">
-                    View Analytics
-                  </li>
-                </ul>
-                <button className="btn btn-secondary w-full">
-                  Admin Login
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="text-center py-6 border-t border-blue-800">
-        <p className="text-blue-100 text-sm">
-          © 2026 RoveRiders. All rights reserved.
-        </p>
+        <footer className="border-t border-cyan-300/20 pt-5 text-center text-xs tracking-wide text-cyan-50/70 sm:text-sm">
+          Copyright 2026 RoveRiders. Crafted for seamless rides.
+        </footer>
       </div>
     </div>
   );

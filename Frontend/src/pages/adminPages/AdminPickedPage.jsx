@@ -3,6 +3,7 @@ import axios from 'axios'
 import AdminPickedBikeCard from '../components/AdminPickedBikeCard'
 const API = import.meta.env.VITE_API_URL
 import AdminNavbar from '../components/AdminNavbar'
+import { Link } from 'react-router'
 const AdminPickedPage = () => {
 
   const[pickedBikes,setPickedBikes] =useState([])
@@ -42,12 +43,12 @@ const AdminPickedPage = () => {
   return (
     <>
     <AdminNavbar/>
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4">
-        {/* Header */}
+    <div className="app-shell min-h-screen py-8">
+      <div className="page-wrap">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Active Rentals</h2>
-          <p className="text-gray-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Trip Tracking</p>
+          <h2 className="modern-title mt-1 text-5xl text-slate-900">Active Rentals</h2>
+          <p className="text-slate-600">
             Bikes currently on trip - manage and track drop-offs
           </p>
         </div>
@@ -58,45 +59,45 @@ const AdminPickedPage = () => {
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="Search by bike name or user name"
-            className="w-full"
+            className="input-modern"
           />
         </div>
 
-        {/* Stats Bar */}
         {pickedBikes.length > 0 && (
-          <div className="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
-            <p className="text-gray-700">
-              <span className="font-semibold text-lg text-amber-600">{filteredPickedBikes.length}</span>
-              <span className="text-gray-600"> bike(s) currently on trip</span>
+          <div className="modern-panel mb-6 p-4">
+            <p className="text-slate-700">
+              <span className="text-lg font-semibold text-amber-700">{filteredPickedBikes.length}</span>
+              <span className="text-slate-600"> bike(s) currently on trip</span>
             </p>
           </div>
         )}
 
-        {/* Picked Bikes Grid */}
         {filteredPickedBikes.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {filteredPickedBikes.map((bike) => (
               <AdminPickedBikeCard
                 key={bike.bike_id}
+                booking={bike}
                 image_url={bike.image_url}
-                current_status={bike.current_status}
                 brand={bike.brand}
                 model={bike.model}
+                registration_number={bike.registration_number}
                 user_name={bike.user_name}
                 booking_id={bike.booking_id}
+                end_datetime={bike.end_datetime || bike.to_datetime}
                 onDrop={handleDrop}
               />
             ))}
           </div>
         ) : (
-          <div className="text-center py-16">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-2">No matching active rentals</h3>
-            <p className="text-gray-600 mb-6">
+            <div className="modern-panel py-16 text-center">
+              <h3 className="mb-2 text-2xl font-semibold text-slate-900">No matching active rentals</h3>
+              <p className="mb-6 text-slate-600">
               Try a different bike or user name.
             </p>
-            <a href="/admindashboard" className="inline-block btn btn-primary">
+              <Link to="/admin/home" className="btn-modern btn-modern-primary inline-flex">
               Back to Dashboard
-            </a>
+              </Link>
           </div>
         )}
       </div>

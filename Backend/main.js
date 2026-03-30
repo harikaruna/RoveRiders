@@ -4,6 +4,7 @@ import userRoute from "./routes/userRoute.js"
 import adminRoute from "./routes/adminRoute.js"
 import cookieParser from "cookie-parser";
 import cors from "cors"
+import { autoCancelExpiredBookings } from "./controllers/adminContoller/autoCancelExpired.js";
 
 
 
@@ -18,6 +19,11 @@ app.use(cors({
 
 app.use("/user",userRoute)
 app.use("/admin",adminRoute)
+
+// Auto-cancel expired bookings every 5 minutes
+setInterval(() => {
+  autoCancelExpiredBookings();
+}, 5 * 60 * 1000);
 
 app.listen(process.env.PORT || 3000,()=>{
     console.log("Server is live")

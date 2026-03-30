@@ -127,6 +127,7 @@ const AvailableBikes = () => {
                   bike_id={bike.bike_id}
                   brand={bike.brand}
                   model={bike.model}
+                  bike_type={bike.type || bike.bike_type}
                   image_url={bike.image_url}
                   from_date={searchDateTime.from_date}
                   from_time={searchDateTime.from_time}

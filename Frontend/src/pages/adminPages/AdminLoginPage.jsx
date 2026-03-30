@@ -103,37 +103,33 @@ const AdminLoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex flex-col">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4 md:px-12 md:py-6">
-        <div className="max-w-7xl mx-auto flex items-center gap-3">
+    <div className="app-shell flex min-h-screen flex-col">
+      <header className="glass-topbar px-6 py-4 md:px-8">
+        <div className="page-wrap flex items-center gap-3">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">RoveRiders</h1>
-            <p className="text-sm text-gray-500">Admin Portal</p>
+            <h1 className="modern-title text-4xl text-slate-900">RoveRiders</h1>
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">Admin Portal</p>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Main Content */}
-      <div className="flex-1 flex items-center justify-center px-4 py-8 md:px-6">
+      <main className="app-section flex flex-1 items-center justify-center px-4 py-8 md:px-6">
         <div className="w-full max-w-md">
-          <div className="card bg-white overflow-hidden rounded-2xl shadow-2xl">
-            {/* Card Header */}
-            <div className="bg-gradient-to-r from-amber-600 to-amber-700 px-6 py-8">
+          <div className="modern-panel overflow-hidden rounded-2xl">
+            <div className="auth-hero px-6 py-8">
               <h2 className="text-2xl font-bold text-white text-center">Admin Login</h2>
-              <p className="text-amber-100 text-center mt-2">Access your hub dashboard</p>
+              <p className="auth-hero-subtitle text-center mt-2">Access your hub dashboard</p>
             </div>
 
-            {/* Card Body */}
             <form onSubmit={handleLoginClick} className="p-6 md:p-8 space-y-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Select City
                 </label>
                 <select
                   value={selectedCity}
                   onChange={handleCityChange}
-                  className="w-full"
+                  className="select-modern"
                   required
                 >
                   <option value="">Choose a city...</option>
@@ -146,13 +142,13 @@ const AdminLoginPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Select Hub
                 </label>
                 <select
                   value={selectedHub}
                   onChange={handleHubChange}
-                  className="w-full"
+                  className="select-modern"
                   required
                   disabled={!selectedCity}
                 >
@@ -166,7 +162,7 @@ const AdminLoginPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Password
                 </label>
                 <input
@@ -175,21 +171,21 @@ const AdminLoginPage = () => {
                   value={password}
                   onChange={handlePasswordChange}
                   required
-                  className="w-full"
+                  className="input-modern"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="btn btn-secondary w-full py-3 font-semibold"
+                className="btn-modern btn-modern-primary w-full py-3 font-semibold"
               >
                 {loading ? "Logging in..." : "Login to Dashboard"}
               </button>
             </form>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

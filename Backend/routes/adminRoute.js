@@ -11,6 +11,9 @@ import { findPickedBikes } from "../controllers/adminContoller/findPickedBikes.j
 import { makeBikeDropped } from "../controllers/adminContoller/makeBikeDropped.js";
 import { findAllBikes } from "../controllers/adminContoller/findAllBikes.js";
 import { inMaintenance , currentlyPicked , availableBikes , hubDetails} from "../controllers/adminContoller/adminDashboard.js";
+import { toggleBikeMaintenance } from "../controllers/adminContoller/toggleBikeMaintenance.js";
+import { autoCancelExpiredBookings } from "../controllers/adminContoller/autoCancelExpired.js";
+import { finalizeDropped } from "../controllers/adminContoller/finalizeDropped.js";
 
 const router = express.Router();
 
@@ -22,11 +25,14 @@ router.post("/cityDropDown",cityDropdown)
 router.post("/hubDropDown",hubDropdown)
 
 router.post("/allBikes",verifyToken,findAllBikes)
+router.post("/toggleBikeMaintenance",verifyToken,toggleBikeMaintenance)
 router.post("/verify",verifyToken,verifyAdminLogin)
 router.post("/bookedBikes",verifyToken,findBookedBikes)
 router.post("/pickedBikes",verifyToken,findPickedBikes)
 router.post("/makeBikePicked",verifyToken,makeBikePicked)
 router.post("/makeBikeDropped",verifyToken,makeBikeDropped)
+router.post("/finalizeDropped",verifyToken,finalizeDropped)
+router.post("/autoCancelExpired",autoCancelExpiredBookings)
 
 
 //Dashboard

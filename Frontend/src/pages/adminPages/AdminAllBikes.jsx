@@ -60,9 +60,8 @@ const AdminAllBikes = () => {
     <>
       <AdminNavbar />
 
-      {/* Search & Filter Bar */}
-      <div className="sticky top-16 z-30 bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4">
+      <div className="sticky top-16 z-30 glass-topbar">
+        <div className="page-wrap py-4">
           <div className="grid md:grid-cols-2 gap-4">
             <div className="flex-1">
               <input
@@ -71,14 +70,14 @@ const AdminAllBikes = () => {
                 name="search_text"
                 placeholder="Search bikes by brand or model"
                 onChange={handleSearchBike}
-                className="w-full"
+                className="input-modern"
               />
             </div>
             <select
               name="filter_type"
               value={bikeSearch.filter_type}
               onChange={handleSearchBike}
-              className="w-full"
+              className="select-modern"
             >
               <option value="">All Bikes</option>
               <option value="NotInMaintenance">Not in Maintenance</option>
@@ -88,36 +87,33 @@ const AdminAllBikes = () => {
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          {/* Header */}
+      <div className="app-shell min-h-screen py-8">
+        <div className="page-wrap">
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">Bike Inventory</h2>
-            <p className="text-gray-600">
-              Manage and monitor all bikes in your fleet
-            </p>
+            <h2 className="modern-title text-5xl text-slate-900">Bike Inventory</h2>
           </div>
 
-          {/* Bikes Grid */}
           {filteredBikes.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3">
               {filteredBikes.map((bike) => (
                 <AdminBikeCard
                   key={bike.bike_id}
+                  bike={bike}
                   brand={bike.brand}
                   model={bike.model}
                   image_url={bike.image_url}
                   registration_number={bike.registration_number}
+                  is_active={bike.is_active}
+                  current_status={bike.current_status}
                 />
               ))}
             </div>
           ) : (
-            <div className="text-center py-12">
-              <h3 className="text-2xl font-semibold text-gray-900 mb-2">
+            <div className="modern-panel text-center py-12">
+              <h3 className="mb-2 text-2xl font-semibold text-slate-900">
                 No Bikes Found
               </h3>
-              <p className="text-gray-600">
+              <p className="text-slate-600">
                 Try adjusting your search or filter criteria
               </p>
             </div>

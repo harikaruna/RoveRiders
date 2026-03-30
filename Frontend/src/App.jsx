@@ -18,6 +18,9 @@ import BikeDetailsPage from "./pages/userPages/BikeDetailsPage";
 import PaymentsPage from "./pages/userPages/PaymentsPage";
 import AdminAddBikes from "./pages/adminPages/AdminAddBIkes";
 import UserDashboardPage from "./pages/userPages/UserDashboardPage";
+import AdminBikeDetail from "./pages/adminPages/AdminBikeDetail";
+import AdminBookingDetail from "./pages/adminPages/AdminBookingDetail";
+import AdminPaymentPage from "./pages/adminPages/AdminPaymentPage";
 
 
 const App = () => {
@@ -125,14 +128,32 @@ const App = () => {
         }
       />
       
-                  {/* <Route
+                  <Route
         path="/admin/bikeDetail"
         element={
           <AdminProtectedRoutes>
             <AdminBikeDetail/>
           </AdminProtectedRoutes>
         }
-      /> */}
+      />
+
+      <Route
+        path="/admin/bookingDetail"
+        element={
+          <AdminProtectedRoutes>
+            <AdminBookingDetail />
+          </AdminProtectedRoutes>
+        }
+      />
+
+      <Route
+        path="/admin/payment"
+        element={
+          <AdminProtectedRoutes>
+            <AdminPaymentPage />
+          </AdminProtectedRoutes>
+        }
+      />
 
 
       <Route path="/admin/login" element={<AdminLoginPage />} />
