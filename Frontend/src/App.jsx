@@ -1,4 +1,4 @@
-import React, { Children, useContext } from "react";
+import React, { useContext } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import LoginPage from "./pages/userPages/UserLoginPage";
 import RegisterPage from "./pages/userPages/UserRegisterPage";
@@ -8,15 +8,12 @@ import { AuthContext } from "../context/Authcontext";
 import LandingPage from "./pages/LandingPage";
 import AdminHomePage from "./pages/adminPages/AdminHomePage";
 import AdminLoginPage from "./pages/adminPages/AdminLoginPage";
-import AdminBookedBikes from "./pages/adminPages/AdminBookedPage";
 import AdminAllBikes from "./pages/adminPages/AdminAllBikes";
 import AdminPickedPage from "./pages/adminPages/AdminPickedPage";
 import AdminBookedPage from "./pages/adminPages/AdminBookedPage";
-import TailwindLearn from "./pages/TailwindLearn";
 import AvailableBikes from "./pages/userPages/AvailableBikes";
 import BikeDetailsPage from "./pages/userPages/BikeDetailsPage";
 import PaymentsPage from "./pages/userPages/PaymentsPage";
-import AdminAddBikes from "./pages/adminPages/AdminAddBIkes";
 import UserDashboardPage from "./pages/userPages/UserDashboardPage";
 import AdminBikeDetail from "./pages/adminPages/AdminBikeDetail";
 import AdminBookingDetail from "./pages/adminPages/AdminBookingDetail";
@@ -119,15 +116,6 @@ const App = () => {
         }
       />
 
-            <Route
-        path="/admin/addBike"
-        element={
-          <AdminProtectedRoutes>
-            <AdminAddBikes />
-          </AdminProtectedRoutes>
-        }
-      />
-      
                   <Route
         path="/admin/bikeDetail"
         element={

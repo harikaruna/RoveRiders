@@ -14,7 +14,7 @@ export const BookBike = async (
   security_deposit,
 ) => {
   try {
-    const res = await axios.post(
+    await axios.post(
       `${API}/user/bookBike/`,
       {
         bike_id: bike_id,
@@ -30,9 +30,6 @@ export const BookBike = async (
         withCredentials: true,
       },
     );
-    if (typeof onBooked === "function") {
-      await onBooked();
-    }
     toast.success("Booking Success");
   } catch (err) {
     if (err) {

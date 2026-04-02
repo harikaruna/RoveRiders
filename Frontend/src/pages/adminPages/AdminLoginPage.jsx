@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router";
 import toast from "react-hot-toast";
+import eyeIcon from "../../assets/eye.svg";
+import eyeCrossedIcon from "../../assets/eye-crossed.svg";
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -14,6 +16,7 @@ const AdminLoginPage = () => {
   const [selectedHub, setSelectedHub] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     const fetchCities = async () => {
@@ -165,14 +168,28 @@ const AdminLoginPage = () => {
                 <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Password
                 </label>
-                <input
-                  type="password"
-                  placeholder="Enter hub password"
-                  value={password}
-                  onChange={handlePasswordChange}
-                  required
-                  className="input-modern"
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter hub password"
+                    value={password}
+                    onChange={handlePasswordChange}
+                    required
+                    className="input-modern pr-12"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700 transition-colors"
+                    title={showPassword ? "Hide password" : "Show password"}
+                  >
+                    <img
+                      src={showPassword ? eyeIcon : eyeCrossedIcon}
+                      alt={showPassword ? "Hide password" : "Show password"}
+                      className="w-5 h-5"
+                    />
+                  </button>
+                </div>
               </div>
 
               <button

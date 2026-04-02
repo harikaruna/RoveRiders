@@ -1,6 +1,8 @@
 import React, { useContext, useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { AuthContext } from "../../../context/Authcontext.jsx";
+import eyeIcon from "../../assets/eye.svg";
+import eyeCrossedIcon from "../../assets/eye-crossed.svg";
 
 const UserLoginPage = () => {
   const { login } = useContext(AuthContext);
@@ -9,6 +11,7 @@ const UserLoginPage = () => {
     user_password: "",
   });
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -74,15 +77,29 @@ const UserLoginPage = () => {
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Password
                 </label>
-                <input
-                  type="password"
-                  placeholder="Enter your password"
-                  name="user_password"
-                  value={formData.user_password}
-                  onChange={handleChange}
-                  required
-                  className="input-modern"
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    name="user_password"
+                    value={formData.user_password}
+                    onChange={handleChange}
+                    required
+                    className="input-modern pr-12"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700 transition-colors"
+                    title={showPassword ? "Hide password" : "Show password"}
+                  >
+                    <img
+                      src={showPassword ? eyeIcon : eyeCrossedIcon}
+                      alt={showPassword ? "Hide password" : "Show password"}
+                      className="w-5 h-5"
+                    />
+                  </button>
+                </div>
               </div>
 
               <button

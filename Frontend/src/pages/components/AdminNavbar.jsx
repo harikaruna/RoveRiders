@@ -6,8 +6,6 @@ const API = import.meta.env.VITE_API_URL
 
 const AdminNavbar = () => {
   const navigate = useNavigate();
-  const hubDetails = JSON.parse(localStorage.getItem("hub_details") || "{}");
-
   const handleLogoutClick = async (e) => {
     e.preventDefault();
     try {
@@ -66,14 +64,6 @@ const AdminNavbar = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden text-right md:block">
-              <p className="text-sm font-semibold text-slate-900">
-                {hubDetails?.hub_name || "Hub Admin"}
-              </p>
-              <p className="text-xs text-slate-500">
-                {hubDetails?.city_name || ""}
-              </p>
-            </div>
             <button
               onClick={handleLogoutClick}
               className="btn-modern btn-modern-ghost text-sm"

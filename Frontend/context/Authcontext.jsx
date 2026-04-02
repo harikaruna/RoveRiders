@@ -1,6 +1,5 @@
-import { useState, useEffect, createContext, Children } from "react";
+import { useState, useEffect, createContext } from "react";
 import axios from "axios";
-// import { isVerified } from "../../Backend/controllers/userController/verifyUser";
 
 const API = import.meta.env.VITE_API_URL
 
@@ -37,7 +36,7 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const makeVerified = async () => {
-    const res = await axios.post(
+    await axios.post(
       `${API}/user/verify/`,
       {},
       {
@@ -50,7 +49,7 @@ export const AuthContextProvider = ({ children }) => {
 
 
 const logout = async () => {
-  const res = await axios.post(
+  await axios.post(
     `${API}/user/logout/`,
     {},
     {

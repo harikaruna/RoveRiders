@@ -36,7 +36,6 @@ const AdminHomePage = () => {
         {},
         { withCredentials: true },
       );
-      console.log(hubDetails);
       setDashboardDetails((prevState) => ({
         ...prevState,
         inMaintenance: inMaintenance.data?.["count(*)"],
