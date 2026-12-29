@@ -1,6 +1,8 @@
 import React, { useContext, useState } from "react";
 import { AuthContext } from "../../../context/Authcontext";
 import { useNavigate, Link } from "react-router";
+import { toast } from "react-hot-toast";
+import { normalizeIndianPhone } from "../../utils/phoneValidation";
 
 const UserRegisterPage = () => {
   const { register } = useContext(AuthContext);
@@ -20,14 +22,27 @@ const UserRegisterPage = () => {
     }));
   };
 
+  const getErrorMessage = (err) => {
+    const responseData = err?.response?.data;
+    if (typeof responseData === "string") return responseData;
+    if (responseData && typeof responseData.message === "string") return responseData.message;
+    if (typeof err?.message === "string") return err.message;
+    return "Please Enter Valid Details";
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const normalizedPhone = normalizeIndianPhone(formData.user_phone);
+    if (!normalizedPhone) {
+      toast.error("Please enter a valid 10-digit Indian mobile number (starting with 6-9)");
+      return;
+    }
     setLoading(true);
     try {
-      await register(formData);
+      await register({ ...formData, user_phone: normalizedPhone });
       navigate("/user/home");
     } catch (err) {
-      console.log(err);
+      toast.error(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -77,7 +92,8 @@ const UserRegisterPage = () => {
                 </label>
                 <input
                   type="tel"
-                  placeholder="Enter your phone number"
+                  inputMode="tel"
+                  placeholder="Enter 10-digit Indian mobile number"
                   name="user_phone"
                   value={formData.user_phone}
                   onChange={handleChange}

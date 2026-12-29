@@ -4,10 +4,13 @@ import { useNavigate, Link } from "react-router";
 import toast from "react-hot-toast";
 import { createPortal } from "react-dom";
 
+const INDIAN_DL_REGEX = /^[A-Z]{2}\d{2}(?:19|20)\d{2}\d{7}$/;
+
 const Navbar = () => {
   const { currentUser, logout, makeVerified } = useContext(AuthContext);
   const navigate = useNavigate();
   const [showVerifyModal, setShowVerifyModal] = useState(false);
+  const [licenseNumber, setLicenseNumber] = useState("");
   const [isVerifying, setIsVerifying] = useState(false);
 
   useEffect(() => {
@@ -23,7 +26,7 @@ const Navbar = () => {
     };
   }, [currentUser?.is_verified]);
 
-  const handleLogout = async (e) => {
+  const handleLogout = async () => {
     try {
       await logout();
       navigate("/user/login/");
@@ -32,17 +35,29 @@ const Navbar = () => {
     }
   };
 
-  const handleVerify = async () => {
+  const handleVerify = async (e) => {
+    e.preventDefault();
+    const cleanedLicense = licenseNumber.replace(/[\s-]/g, "").toUpperCase();
+    if (!INDIAN_DL_REGEX.test(cleanedLicense)) {
+      toast.error("Enter a valid Indian driving license number (e.g. MH1420110062821)");
+      return;
+    }
+
     try {
       setIsVerifying(true);
-      await makeVerified();
+      await makeVerified(cleanedLicense);
       const updatedUser = { ...currentUser, is_verified: 1 };
       localStorage.setItem("user", JSON.stringify(updatedUser));
       setShowVerifyModal(false);
+      setLicenseNumber("");
       toast.success("User verified successfully!");
     } catch (err) {
       console.log(err);
-      toast.error("Unable to verify license");
+      const message =
+        typeof err?.response?.data === "string"
+          ? err.response.data
+          : "Unable to verify license";
+      toast.error(message);
     } finally {
       setIsVerifying(false);
     }
@@ -116,14 +131,29 @@ const Navbar = () => {
             if (!isVerifying) setShowVerifyModal(false);
           }}
         >
-          <div
+          <form
             className="modern-panel w-full max-w-md p-6"
             onClick={(e) => e.stopPropagation()}
+            onSubmit={handleVerify}
           >
             <h3 className="text-xl font-bold text-slate-900">Verify License</h3>
             <p className="mt-2 text-sm text-slate-600">
-              Do you want to verify your license now?
+              Enter your Indian driving license number to verify your account.
             </p>
+
+            <div className="mt-4">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.08em] text-slate-600">
+                Driving License Number
+              </label>
+              <input
+                type="text"
+                value={licenseNumber}
+                onChange={(e) => setLicenseNumber(e.target.value)}
+                placeholder="e.g. MH1420110062821"
+                required
+                className="input-modern uppercase"
+              />
+            </div>
 
             <div className="mt-5 flex justify-end gap-3">
               <button
@@ -135,15 +165,14 @@ const Navbar = () => {
                 Cancel
               </button>
               <button
-                type="button"
+                type="submit"
                 className="btn-modern btn-modern-primary"
-                onClick={handleVerify}
                 disabled={isVerifying}
               >
                 {isVerifying ? "Verifying..." : "Verify"}
               </button>
             </div>
-          </div>
+          </form>
         </div>,
         document.body,
       )}

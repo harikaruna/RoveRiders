@@ -1,8 +1,10 @@
 import React, { useContext, useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { AuthContext } from "../../../context/Authcontext.jsx";
+import { toast } from "react-hot-toast";
 import eyeIcon from "../../assets/eye.svg";
 import eyeCrossedIcon from "../../assets/eye-crossed.svg";
+import { normalizeIndianPhone } from "../../utils/phoneValidation";
 
 const UserLoginPage = () => {
   const { login } = useContext(AuthContext);
@@ -24,12 +26,18 @@ const UserLoginPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const normalizedPhone = normalizeIndianPhone(formData.user_phone);
+    if (!normalizedPhone) {
+      toast.error("Please enter a valid 10-digit Indian mobile number (starting with 6-9)");
+      return;
+    }
     setLoading(true);
     try {
-      await login(formData);
+      await login({ ...formData, user_phone: normalizedPhone });
       navigate("/user/home");
     } catch (err) {
-      console.log(err);
+      const message = err?.response?.data || "Unable to sign in right now. Please try again.";
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -64,7 +72,8 @@ const UserLoginPage = () => {
                 </label>
                 <input
                   type="tel"
-                  placeholder="Enter your phone number"
+                  inputMode="tel"
+                  placeholder="Enter 10-digit Indian mobile number"
                   name="user_phone"
                   value={formData.user_phone}
                   onChange={handleChange}

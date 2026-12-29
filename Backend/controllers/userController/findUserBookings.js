@@ -30,7 +30,10 @@ export const findUserBookings = (req, res) => {
   `;
 
   db.query(q, [req.id], (err, data) => {
-    if (err) return res.status(500).json(err);
+    if (err) {
+      console.error("findUserBookings failed:", err);
+      return res.status(500).json("Internal server error");
+    }
 
     const rows = data || [];
     const currentBookings = rows.filter((b) =>

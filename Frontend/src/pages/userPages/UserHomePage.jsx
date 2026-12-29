@@ -125,7 +125,7 @@ const UserHomePage = () => {
     const isToday = date === todayDate;
     return timeOptions.filter((time) => {
       if (!isToday) return true;
-      const optionDateTime = new Date(`${searchDateTime.from_date}T${time.value}`);
+      const optionDateTime = new Date(`${date}T${time.value}`);
       return optionDateTime > now;
     });
   };

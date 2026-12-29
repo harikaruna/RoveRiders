@@ -1,7 +1,12 @@
+import "dotenv/config";
 import mysql2 from "mysql2";
-export const db = mysql2.createConnection({
-    host: "localhost",
-    user: "root",
-    password:"system123",
-    database: "roveriders"
+
+export const db = mysql2.createPool({
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME || "roveriders",
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
 });

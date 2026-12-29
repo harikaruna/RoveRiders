@@ -54,11 +54,12 @@ const AdminBookingDetail = () => {
 
     const startTime = new Date(booking.start_datetime);
     const now = new Date();
-    if (now < startTime) {
-      toast.error(`Cannot pick up before ${startTime.toLocaleString()}`);
-      setShowConfirm(false);
-      return;
-    }
+
+    // if (now < startTime) {
+    //   toast.error(`Cannot pick up before ${startTime.toLocaleString()}`);
+    //   setShowConfirm(false);
+    //   return;
+    // }
 
     setActionLoading(true);
     const targetEndpoint = "/admin/makeBikePicked/";
@@ -77,6 +78,7 @@ const AdminBookingDetail = () => {
       });
       setShowConfirm(false);
       toast.success("Booking marked as picked.");
+      navigate("/admin/picked")
     } catch (error) {
       console.log(error);
       toast.error("Failed to update booking status");

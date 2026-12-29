@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useCallback, useEffect, useState, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router";
 import BikeCard from "../components/BikeCard";
 import Navbar from "../components/Navbar";
@@ -22,7 +22,8 @@ const AvailableBikes = () => {
     sort_type: "",
   });
 
-  const fetchAvailableBikes = async () => {
+  const fetchAvailableBikes = useCallback(async () => {
+    if (!inputs) return;
     try {
       const res = await axios.post(`${API}/user/findBikes/`, inputs, {
         withCredentials: true,
@@ -31,11 +32,12 @@ const AvailableBikes = () => {
     } catch (err) {
       console.log(err);
     }
-  };
+  }, [inputs]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!location.state) {
       navigate("/user/booking");
+      return;
     }
     fetchAvailableBikes();
   }, [location.state, navigate, fetchAvailableBikes]);
@@ -60,7 +62,7 @@ const AvailableBikes = () => {
       result = result.filter((bike) => {
         const brand = (bike.brand || "").toLowerCase();
         const model = (bike.model || "").toLowerCase();
-        const bikeName = `${brand} ${model}`.replace("/\s+g", " ").trim();
+        const bikeName = `${brand} ${model}`.replace(/\s+/g, " ").trim();
         return bikeName.includes(q);
       });
     }

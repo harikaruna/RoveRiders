@@ -71,8 +71,8 @@ const UserDashboardPage = () => {
     });
   }, [pastBookings, pastSearch]);
 
-  const formatDateTime = (dateTime) => {
-    if (!dateTime) return "-";
+  const formatDateTime = (dateTime, emptyText = "-") => {
+    if (!dateTime) return emptyText;
     const dt = new Date(dateTime);
     const datePart = dt.toLocaleDateString("en-GB", {
       day: "2-digit",
@@ -362,13 +362,13 @@ const UserDashboardPage = () => {
                   <div className="rounded-xl bg-white p-4">
                     <p className="text-sm text-slate-600">Pickup Time</p>
                     <p className="font-bold text-slate-900">
-                      {formatDateTime(selectedBooking.pickup_time) || "Not picked up yet"}
+                      {formatDateTime(selectedBooking.pickup_time, "Not picked up yet")}
                     </p>
                   </div>
                   <div className="rounded-xl bg-white p-4">
                     <p className="text-sm text-slate-600">Drop Time</p>
                     <p className="font-bold text-slate-900">
-                      {formatDateTime(selectedBooking.drop_time) || "Not dropped yet"}
+                      {formatDateTime(selectedBooking.drop_time, "Not dropped yet")}
                     </p>
                   </div>
                   <div className="rounded-xl bg-white p-4 col-span-full">

@@ -38,9 +38,9 @@ const AdminHomePage = () => {
       );
       setDashboardDetails((prevState) => ({
         ...prevState,
-        inMaintenance: inMaintenance.data?.["count(*)"],
-        currentlyPicked: currentlyPicked.data?.["count(*)"],
-        availableBikes: availableBikes.data?.["count(*)"],
+        inMaintenance: inMaintenance.data?.count ?? inMaintenance.data?.["count(*)"],
+        currentlyPicked: currentlyPicked.data?.count ?? currentlyPicked.data?.["count(*)"],
+        availableBikes: availableBikes.data?.count ?? availableBikes.data?.["count(*)"],
         hubDetails: hubDetails.data,
       }));
     } catch (err) {

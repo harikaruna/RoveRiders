@@ -35,7 +35,7 @@ const AdminAllBikes = () => {
     result=result.filter((bike)=>{
       const brand = (bike.brand || "").toLocaleLowerCase();
       const model = (bike.model || "").toLocaleLowerCase();
-      const bikeName = `${brand} ${model}`.replace("/\s+g"," ").trim();
+      const bikeName = `${brand} ${model}`.replace(/\s+/g, " ").trim();
       const search_res =  bikeName.includes(q)
       return search_res
     })

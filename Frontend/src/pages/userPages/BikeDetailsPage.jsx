@@ -1,13 +1,16 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
+import toast from "react-hot-toast";
 import Navbar from "../components/Navbar";
+import { AuthContext } from "../../../context/Authcontext";
 
 const API = import.meta.env.VITE_API_URL;
 
 const BikeDetailsPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { currentUser } = useContext(AuthContext);
 
   const [bikeDetails, setBikeDetails] = useState({});
   const {
@@ -60,6 +63,11 @@ const BikeDetailsPage = () => {
 
   const security_deposit = Math.floor((price * 25) / 100);
   const handleBookClick = () => {
+    if (!currentUser?.is_verified) {
+      return toast.error(
+        "You Have To Verify Your Driving License Before Booking",
+      );
+    }
     navigate("/user/payment/", {
       state: {
         security_deposit: security_deposit, 

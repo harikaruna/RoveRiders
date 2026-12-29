@@ -17,7 +17,10 @@ export const cancelUserBooking = (req, res) => {
   `;
 
   db.query(q, [bookingId, req.id], (err, data) => {
-    if (err) return res.status(500).json(err);
+    if (err) {
+      console.error("cancelUserBooking failed:", err);
+      return res.status(500).json("Internal server error");
+    }
     if (!data.affectedRows) {
       return res.status(400).json("Unable to cancel this booking");
     }

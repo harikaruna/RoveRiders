@@ -32,9 +32,7 @@ export const BookBike = async (
     );
     toast.success("Booking Success");
   } catch (err) {
-    if (err) {
-      toast.error("Something went wrong!");
-    }
     console.log(err.response?.data || err);
+    throw err;
   }
 };

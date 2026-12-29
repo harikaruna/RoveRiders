@@ -1,5 +1,6 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Routes, Route, Navigate } from "react-router";
+import axios from "axios";
 import LoginPage from "./pages/userPages/UserLoginPage";
 import RegisterPage from "./pages/userPages/UserRegisterPage";
 import HomePage from "./pages/userPages/UserHomePage";
@@ -20,6 +21,8 @@ import AdminBookingDetail from "./pages/adminPages/AdminBookingDetail";
 import AdminPaymentPage from "./pages/adminPages/AdminPaymentPage";
 
 
+const API = import.meta.env.VITE_API_URL;
+
 const App = () => {
   const { currentUser } = useContext(AuthContext);
   const UserProtectedRoutes = ({ children }) => {
@@ -28,8 +31,42 @@ const App = () => {
   };
 
   const AdminProtectedRoutes = ({ children }) => {
-    if (localStorage.getItem("hub_details") == null) {
+    const [status, setStatus] = useState(() =>
+      localStorage.getItem("hub_details") == null ? "unauthenticated" : "checking",
+    );
+
+    useEffect(() => {
+      if (localStorage.getItem("hub_details") == null) {
+        setStatus("unauthenticated");
+        return;
+      }
+      let active = true;
+      axios
+        .post(`${API}/admin/verify/`, {}, { withCredentials: true })
+        .then((res) => {
+          if (!active) return;
+          localStorage.setItem("hub_details", JSON.stringify(res.data));
+          setStatus("authenticated");
+        })
+        .catch((err) => {
+          if (!active) return;
+          if (err?.response?.status === 401 || err?.response?.status === 403) {
+            localStorage.removeItem("hub_details");
+            setStatus("unauthenticated");
+          } else {
+            setStatus("authenticated");
+          }
+        });
+      return () => {
+        active = false;
+      };
+    }, []);
+
+    if (status === "unauthenticated") {
       return <Navigate to="/admin/login" />;
+    }
+    if (status === "checking") {
+      return null;
     }
     return children;
   };

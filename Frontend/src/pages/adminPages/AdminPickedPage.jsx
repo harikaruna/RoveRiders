@@ -76,7 +76,7 @@ const AdminPickedPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {filteredPickedBikes.map((bike) => (
               <AdminPickedBikeCard
-                key={bike.bike_id}
+                key={bike.booking_id}
                 booking={bike}
                 image_url={bike.image_url}
                 brand={bike.brand}
